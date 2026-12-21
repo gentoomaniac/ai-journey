@@ -449,14 +449,14 @@ Images and 3D meshes come from ComfyUI and Pixal3D on my own GPU. Side experimen
 
 ![Four panels: the 1999 Warlock model, a modeling sheet with a staff, a FLUX edit without staff and with flat hair, and the Pixal3D mesh](assets/shots/dk2/dark-wizard.webp)
 
-*Work in progress, not yet rigged.*
+*From the 1999 model to the generated mesh.*
 
 1. The 1999 model, rendered in Blender with our own add-on
 2. Concept: my modeling sheet, made by hand with Gemini
 3. FLUX image edits: staff removed, hair combed flat (the first 3D run made horns of it)
-4. Pixal3D multi-view: 3 views in, about 4 M faces out
+4. Pixal3D multi-view: 3 views in, about 4 M triangles out
 
-Next: clean-up, UVs, a rig onto the original skeleton, a hand edit in Nomad Sculpt.
+Next slide: clean-up and the rig.
 
 <details>
 <summary>Notes</summary>
@@ -466,12 +466,37 @@ Next: clean-up, UVs, a rig onto the original skeleton, a hand edit in Nomad Scul
 - 1999 model, Blender add-on
 - Modeling sheet: by hand, with Gemini
 - Hair tufts became horns, so combed flat
-- Pixal3D: 3 views, about 4M faces
-- Not rigged yet; Nomad Sculpt last
+- Pixal3D: 3 views, about 4 M triangles
 
 </details>
 
-## 22. Now: back to modding
+## 22. DK2: the Warlock, rigged
+
+![Four panels of the generated Warlock: the raw Pixal3D mesh, cleaned, cleaned with facet smoothing, and rigged holding his staff](assets/shots/dk2/dark-wizard-clean.webp)
+
+*From the raw mesh to a model the game can animate.*
+
+1. Clean-up: from 4 M triangles down to 120k
+2. Facet smoothing rounds off Pixal3D's flat facets
+3. Rigged on the original 1999 skeleton, the hand closed around the staff
+4. Plays all 41 of the game's own animation clips
+
+Still open: holes at the sleeve cuffs, and my hand edit in Nomad Sculpt.
+
+<details>
+<summary>Notes</summary>
+
+**From mesh to game model**
+
+- 4 M triangles down to 120k
+- Smoothing hides the generated facets
+- Original skeleton: all 41 game clips play
+- Sleeve-cuff holes still being fixed
+- Last step is mine: Nomad Sculpt
+
+</details>
+
+## 23. Now: back to modding
 
 - Replacing Dungeon Keeper 2's rendering engine: native 1440p since 12-20
 - ComfyUI and Pixal3D make the textures and models on my own GPU
@@ -502,7 +527,7 @@ Next: clean-up, UVs, a rig onto the original skeleton, a hand edit in Nomad Scul
 
 </details>
 
-## 23. And at work?
+## 24. And at work?
 
 Adoption is growing. The big question is how far it is practicable.
 
@@ -530,7 +555,7 @@ At home I own the domain and a second model family reviews. At work AI reviews e
 
 </details>
 
-## 24. Takeaways
+## 25. Takeaways
 
 It grows like a human team: boards, reviews, owners of shared code, a message bus. Some of it was other people's advice; most just followed naturally.
 
@@ -558,9 +583,9 @@ It got so easy to build that I forget to look for existing tools first, and when
 
 </details>
 
-## 25. Numbers
+## 26. Numbers
 
-![Numbers](assets/slides/25.webp)
+![Numbers](assets/slides/26.webp)
 
 <details>
 <summary>Notes</summary>

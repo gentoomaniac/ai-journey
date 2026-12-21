@@ -562,16 +562,32 @@
   <h2>DK2: the Warlock</h2>
   <figure class="shot warlock">
     <img src="assets/shots/dk2/dark-wizard.webp" alt="Four panels: the 1999 Warlock model, a modeling sheet with a staff, a FLUX edit without staff and with flat hair, and the Pixal3D mesh">
-    <figcaption>Work in progress, not yet rigged.</figcaption>
+    <figcaption>From the 1999 model to the generated mesh.</figcaption>
   </figure>
   <ol class="compact-list chain">
     <li>The 1999 model, rendered in Blender with our own add-on</li>
     <li>Concept: my modeling sheet, made by hand with Gemini</li>
     <li>FLUX image edits: staff removed, hair combed flat (the first 3D run made horns of it)</li>
-    <li>Pixal3D multi-view: 3 views in, about 4 M faces out</li>
+    <li>Pixal3D multi-view: 3 views in, about 4 M triangles out</li>
   </ol>
-  <p class="chain-next">Next: clean-up, UVs, a rig onto the original skeleton, a hand edit in Nomad Sculpt.</p>
-  <aside class="notes"><p class="cue">One creature, start to finish</p><ul><li>1999 model, Blender add-on</li><li>Modeling sheet: by hand, with Gemini</li><li>Hair tufts became horns, so combed flat</li><li>Pixal3D: 3 views, about 4M faces</li><li>Not rigged yet; Nomad Sculpt last</li></ul></aside>
+  <p class="chain-next">Next slide: clean-up and the rig.</p>
+  <aside class="notes"><p class="cue">One creature, start to finish</p><ul><li>1999 model, Blender add-on</li><li>Modeling sheet: by hand, with Gemini</li><li>Hair tufts became horns, so combed flat</li><li>Pixal3D: 3 views, about 4 M triangles</li></ul></aside>
+</section>
+
+<section class="slide">
+  <h2>DK2: the Warlock, rigged</h2>
+  <figure class="shot warlock">
+    <img src="assets/shots/dk2/dark-wizard-clean.webp" alt="Four panels of the generated Warlock: the raw Pixal3D mesh, cleaned, cleaned with facet smoothing, and rigged holding his staff">
+    <figcaption>From the raw mesh to a model the game can animate.</figcaption>
+  </figure>
+  <ol class="compact-list chain" start="5">
+    <li>Clean-up: from 4 M triangles down to 120k</li>
+    <li>Facet smoothing rounds off Pixal3D's flat facets</li>
+    <li>Rigged on the original 1999 skeleton, the hand closed around the staff</li>
+    <li>Plays all 41 of the game's own animation clips</li>
+  </ol>
+  <p class="chain-next">Still open: holes at the sleeve cuffs, and my hand edit in Nomad Sculpt.</p>
+  <aside class="notes"><p class="cue">From mesh to game model</p><ul><li>4 M triangles down to 120k</li><li>Smoothing hides the generated facets</li><li>Original skeleton: all 41 game clips play</li><li>Sleeve-cuff holes still being fixed</li><li>Last step is mine: Nomad Sculpt</li></ul></aside>
 </section>
 
 <!-- 15b -->
