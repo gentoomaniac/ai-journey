@@ -84,7 +84,7 @@ const BINARY_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".i
 
 // index.html, README.md and every text file below the shipped directories.
 function shippedFiles() {
-  const files = ["index.html", "README.md"];
+  const files = ["index.html", "README.md", "PRESENTATION.md"];
   const walk = (dir) => {
     if (!fs.existsSync(path.join(root, dir))) return;
     for (const entry of fs.readdirSync(path.join(root, dir), {withFileTypes: true})) {

@@ -8,7 +8,7 @@ BIND ?= 127.0.0.1
 override SERVE_DIR := $(HOME)/.cache/ai-journey-work/serve
 SHIPPED := index.html css js data assets
 
-.PHONY: data check shots serve publish
+.PHONY: data check shots markdown serve publish
 
 $(VENV)/.installed: requirements.txt
 	python3 -m venv $(VENV)
@@ -24,6 +24,10 @@ check:
 
 shots:
 	SCRATCH=$(SCRATCH) scripts/shots.sh
+
+# PRESENTATION.md and assets/slides, for the chart slides; needs Chrome and ImageMagick.
+markdown:
+	python3 scripts/markdown.py --scratch $(SCRATCH)
 
 serve: $(VENV)/.installed
 	mkdir -p "$(SERVE_DIR)"

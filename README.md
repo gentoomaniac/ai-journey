@@ -50,6 +50,7 @@ lives outside `~/git`; set `DK2_MOD_REPO` if it is somewhere else.
 ```sh
 make check   # node --check on every script, data file sanity, images exist, privacy scan
 make shots   # one PNG per slide and theme, via headless Chrome
+make markdown   # PRESENTATION.md (text, screenshots, notes) and assets/slides, for GitHub
 ```
 
 ## Public mirror
