@@ -147,7 +147,7 @@ class Slide:
             text = inline(node)
             if not text:
                 return []
-            return [f"> {text}" if "big-quote" in node.classes else text]
+            return [f"> {text}" if {"big-quote", "prompt"} & set(node.classes) else text]
         if tag in ("ul", "ol"):
             return [self.render_list(node)]
         if tag == "table":
@@ -177,7 +177,8 @@ class Slide:
         return ["\n".join(lines)]
 
     def render_figure(self, node):
-        blocks = [image(img) for img in node.find_all("img")]
+        # A theme-matched pair shows once, in the light version.
+        blocks = [image(img) for img in node.find_all("img") if "only-dark" not in img.classes]
         for caption in node.find_all("figcaption"):
             blocks.append(f"*{inline(caption)}*")
         return blocks

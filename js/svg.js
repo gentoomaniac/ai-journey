@@ -31,25 +31,6 @@ window.Svg = (function () {
     return factor * magnitude;
   }
 
-  function monthKeys(firstKey, lastKey) {
-    const keys = [];
-    let [year, month] = firstKey.split("-").map(Number);
-    const [lastYear, lastMonth] = lastKey.split("-").map(Number);
-    while (year < lastYear || (year === lastYear && month <= lastMonth)) {
-      keys.push(`${year}-${String(month).padStart(2, "0")}`);
-      month += 1;
-      if (month > 12) { month = 1; year += 1; }
-    }
-    return keys;
-  }
-
-  // First day of the month after `key`, as an ISO date.
-  function monthEnd(key) {
-    const [year, month] = key.split("-").map(Number);
-    const next = month === 12 ? `${year + 1}-01` : `${year}-${String(month + 1).padStart(2, "0")}`;
-    return `${next}-01`;
-  }
-
   // A row of colour swatches with labels. Text width is estimated: SVG cannot measure it before layout.
   const LEGEND_CHAR_PX = 11;
   function legend(svg, items, x, y) {
@@ -65,5 +46,5 @@ window.Svg = (function () {
 
   const formatCount = (n) => n.toLocaleString("en-US");
 
-  return {el, createChart, dayNumber, monthDay, niceStep, monthKeys, monthEnd, legend, formatCount, escapeHtml};
+  return {el, createChart, dayNumber, monthDay, niceStep, legend, formatCount, escapeHtml};
 })();

@@ -47,12 +47,9 @@ function checkData() {
     else if (projectStats.skipped) console.warn(`note: ${project.id} was skipped by the collector`);
   }
 
-  for (const name of ["events", "markers", "peaks", "practices"]) checkSorted(name, events[name]);
-  events.phases.forEach((phase, i) => {
-    if (!isIsoDate(phase.start) || !isIsoDate(phase.end)) fail(`phase ${i} has an invalid date`);
-  });
-  for (const event of events.events) {
-    if (event.project && !projectIds.has(event.project)) fail(`event references unknown project ${event.project}`);
+  for (const name of ["markers", "peaks", "practices"]) checkSorted(name, events[name]);
+  for (const id of events.commitChartProjects) {
+    if (!projectIds.has(id)) fail(`commitChartProjects has unknown project ${id}`);
   }
   for (const peak of events.peaks) {
     if (!projectIds.has(peak.project)) fail(`peak references unknown project ${peak.project}`);

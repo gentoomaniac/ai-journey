@@ -1,4 +1,4 @@
-// Slide 11: a proportional date strip above the numbered list of rules.
+// The backup slide with the rules: a proportional date strip above the numbered list of rules.
 (function () {
   const {el, createChart, dayNumber, monthDay, escapeHtml} = Svg;
   const {practices} = window.EVENTS;

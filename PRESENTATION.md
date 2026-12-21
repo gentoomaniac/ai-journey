@@ -19,46 +19,78 @@ December 2026
 <details>
 <summary>Notes</summary>
 
-**Ten months: Gemini copy-paste to coordinator, workers, reviewers, second model family**
+**About a year: Gemini copy-paste to a team of agents**
 
-- Tools changed fast
-- Values stayed
+- Each time AI let me attempt more, the bottleneck moved
+- Tools changed fast; small changes and review stayed
 
 </details>
 
-## 2. The whole span, and the AI part zoomed
+## 2. The journey at a glance
 
-![The whole span, and the AI part zoomed](assets/slides/02.webp)
+Each time AI let me attempt more, the bottleneck moved.
+
+1. 1**Asking and copying** Dec 2025 to Oct 2026 Me, copying answers by hand
+2. 2**The agent in the repo** Oct 24 to Nov 11 Context: the agent sees the code
+3. 3**More projects** November Coordinating specialists
+4. 4**Controlling the system** December Capacity, rules, a task queue
+5. 5**Local models and judgement** Dec 19 on Judging what small models make
 
 <details>
 <summary>Notes</summary>
 
-**2017-2025 hand-written; nearly all from Oct 2026**
+**Five phases, one bottleneck after the other**
 
-- **1 Chat:** Gemini; first julenisse Dec 2025
-- **2 Copy-paste:** game-of-life, aislopgames
-- **3 Agent in repo:** Claude Code, watcher-timeline, puppet
-- **4 Scaling:** private plan, 2 upgrades, sandbox-game, agent-bus, 2nd model family
-- **5 Process:** token rules, max 4 agents, Lanes, local models
+- Copying answers, then keeping context
+- Then coordinating specialists, then controlling the system
+- Now: judging the output
+- Small changes and review stayed the same
 
 </details>
 
-## 3. Gems: my first system prompts
+## 3. Christmas elves
 
-The instructions barely changed since.
+Dec 2025: Gemini's first real use for me.
 
-![Gems: my first system prompts](assets/slides/03.webp)
+- julenisse: nightly Christmas-elf letters for my kids, in Swedish and German
+- Printables from Python SVG, paintings from Gemini
+- Before that, Gemini (included in my work plan) answered random questions
+
+![A girl elf in a pale blue coat and white knitted hat skating on a frozen lake under the northern lights](assets/shots/julenisse/snoflingis.webp)
+
+*Snöflingis (she), the family's julenisse: a Gemini painting from Christmas 2025.*
 
 <details>
 <summary>Notes</summary>
 
-**Three Gems = my first system prompts**
+**Gemini became useful through something small and personal**
 
+- First season Dec 2025, written before the repo existed
+- Gemini comes with the Google Workspace plan
+- Paintings from Gemini, letters printed from SVG
+
+</details>
+
+## 4. Instructions before agents
+
+A Gem is a saved set of instructions for Gemini: my first system prompts. One rule, then and now.
+
+CLAUDE.md is the file my coding agents read at the start of every session. The same preferences moved in.
+
+![Instructions before agents](assets/slides/04.webp)
+
+<details>
+<summary>Notes</summary>
+
+**Small changes and asking first were already my preferences**
+
+- Gem "Web game developer", for the browser games
+- Other Gems: Fellow SRE, Gopher-0, with the same values
 - Line: 2021 talk notes, Gems, CLAUDE.md, code style
 
 </details>
 
-## 4. The copy-and-paste era
+## 5. Copy, paste, lose context
 
 game-of-life (Feb), aislopgames (Apr), chat help for the ESP32 project (May).
 
@@ -84,30 +116,23 @@ game-of-life (Feb), aislopgames (Apr), chat help for the ESP32 project (May).
 
 The four single-file HTML games, written by copying and pasting from Gemini (Apr 2026).
 
-![Star Swarm, a space shooter, on its title screen](assets/shots/aislopgames/star-swarm.webp)
-
-![Chomp Maze, a maze game, on its title screen](assets/shots/aislopgames/chomp-maze.webp)
-
-Later: on 10-31 it moved to Claude Code (orchestrator, developer, reviewer). A serious review found real bugs, fixed at once: stored XSS, crashes on corrupt localStorage, a Minesweeper chord that turned a loss into a win. On 11-01: Star Swarm and Chomp Maze.
-
 <details>
 <summary>Notes</summary>
 
-**Same games, two eras**
+**It worked, but I carried the context**
 
-- Review of Gemini-era games found real bugs
-- **10-31:** aislopgames to Claude Code
+- game-of-life (Go): same method, Feb
+- ESP32: sample code and how to use libraries
+- Nothing the AI could check by itself
 
 </details>
 
-## 5. First agent in a repo
+## 6. The agent enters the repo
 
-watcher-timeline, a game timeline site.
+Claude Code, a coding agent, on watcher-timeline: a game timeline site.
 
-- **10-24** Claude Code on the work account in VS Code: first try with integrated agents
-- **10-27** First Claude commit; watcher-tools starts inside it
-- **10-28** puppet, a 2019 repo, picks up AI
-- **10-29** AGENTS.md, REVIEW.md, worktrees, every branch reviewed
+- **10-24** Claude Code on the work account, in VS Code: first try with integrated agents
+- **10-27** First Claude commit
 
 ![The timeline site: hero cards along a time axis, with filters on top](assets/shots/watcher-timeline/timeline-overview.webp)
 
@@ -117,23 +142,498 @@ watcher-timeline, a game timeline site.
 
 ### Giving back
 
-Workarounds Claude needed for HistropediaJS became a changelog for its authors (from 10-29). I started a dialogue with its developer. On 11-27, 1.8.0 added API for four of those workarounds:
+The agent needed workarounds for HistropediaJS, the timeline library. They became a changelog for its authors (from 10-29), and I started a dialogue with its developer.
 
-![First agent in a repo](assets/slides/05.webp)
+Callback: on 11-27, HistropediaJS 1.8.0 added API for four of those workarounds.
 
 <details>
 <summary>Notes</summary>
 
-**Work account first, 1-2 weeks before private plan**
+**Work account first, before any private use**
 
-- Review rule from day one: nothing unreviewed on main
+- The agent reads files, history and runs the code itself
 - 1.8.0 API: from my reports, I say; changelog credits no one
 
 </details>
 
-## 6. Projects since Oct 20
+## 7. One project becomes a small team
 
-![Projects since Oct 20](assets/slides/06.webp)
+One session doing everything became the bottleneck, so the project grew a team.
+
+- **Coordinator**: the main session. Plans, writes the brief (the task description), merges. On Opus, a large Claude model.
+- **Worker**: a fresh session per task, on Sonnet (mid-size, cheaper), in its own worktree: a separate checkout of the repo.
+- **Reviewer**: also Sonnet, read-only. Checks every branch against the brief. Haiku, the smallest, takes trivial reviews.
+
+<!-- -->
+
+- **10-29** AGENTS.md and REVIEW.md: the written rules and the review checklist
+- **11-02** Workers on Sonnet
+
+![The coordinator sends a brief to a worker; the worker's branch goes to a reviewer; approved work is merged to main](assets/slides/07.webp)
+
+<details>
+<summary>Notes</summary>
+
+**The structure that stayed**
+
+- Every branch reviewed from 10-29, nothing unreviewed on main
+- 11-02: workers on Sonnet, model chosen per task
+- 11-03: delegate by task size; sub-coordinators tried and dropped
+- Reviewer checks against the original brief
+
+</details>
+
+## 8. Back to the browser games (10-31)
+
+- aislopgames moved to Claude Code, with a coordinator, worker and reviewer setup, a code style and a no-regression rule
+- A real review of the Gemini-era games found bugs, fixed at once:
+
+<!-- -->
+
+- stored XSS through leaderboard names
+- crashes on corrupt localStorage
+- a Minesweeper chord that turned a loss into a win
+
+<!-- -->
+
+- 11-01: two new games, Star Swarm and Chomp Maze
+
+![Star Swarm, a space shooter, on its title screen](assets/shots/aislopgames/star-swarm.webp)
+
+![Chomp Maze, a maze game, on its title screen](assets/shots/aislopgames/chomp-maze.webp)
+
+<details>
+<summary>Notes</summary>
+
+**Same games, two eras**
+
+- Repository access made the review possible
+- 99 Claude-co-authored commits there
+- The copy-paste workflow had left these bugs behind
+
+</details>
+
+## 9. A second model family (11-09)
+
+### What changed
+
+- ChatGPT Plus, and opencode: a terminal coding agent that can run other vendors' models
+- GPT 6.1 Sol (high reasoning) becomes a permanent reviewer on my private projects (not work)
+- For complex and security work; in the rules from 11-16
+
+### Why
+
+- A reviewer from another family catches different bugs
+- Sol repeatedly found what Sonnet missed on safety code
+- Quota left near a reset also got it coding tasks
+
+> Another family, other blind spots.
+
+<details>
+<summary>Notes</summary>
+
+**Sol: GPT 6.1, via opencode**
+
+- Started with a ChatGPT Plus trial on 11-09
+- Reviews leave no co-author trailers
+- Sol has its own budget and limit
+
+</details>
+
+## 10. A farming game with LLM villagers
+
+From then on, the complexity grew. sandbox-game: a Godot farming game set in North Frisia in 1750. Spec first (11-05), 2,116 commits in two weeks. Its villagers run on LLMs.
+
+- Daily routines: fixed activities and shop hours
+- Gossip they pass on and weigh against their own background story
+- A free chat with each villager, answered by an LLM from all that information
+
+<!-- -->
+
+- **11-06** a local test LLM (via Ollama, a local model runner) and the first villager chat
+- **11-15** routines, gossip, opinions, deeds
+- **11-16** relationships
+
+![A villager in the rain next to a campfire, with a speech bubble, in two art styles side by side](assets/shots/sandbox-game/villager-bubbles.webp)
+
+*A villager with a speech bubble, in the 32 px and the classic art.*
+
+![A chat window in the pixel-art game: the player asks the villager Antje Boysen about cheese](assets/shots/sandbox-game/npc-chat.webp)
+
+*A free chat with a villager, answered by an LLM.*
+
+<details>
+<summary>Notes</summary>
+
+**A second project, and a different kind of AI use**
+
+- Villagers run on LLMs; gossip weighed against background story
+- Spec and TASKS.md first, then the commits
+
+</details>
+
+## 11. Dungeon Keeper 2: first, just upscale
+
+- 11-12: a friend mentions modding Dungeon Keeper 2 (DK2), a 1999 game. It becomes my playground for learning to build with AI
+- 11-13: Flame, an existing D3D11 renderer for the game, instead of patching the executable
+- First AI job: Real-ESRGAN, an AI upscaler, over every world texture under 128 px, on my own GPU
+- It went wrong on tiny detail: coin piles became soft blobs
+
+> An upscaler can't invent objects it can't see.
+
+![Two game textures: the blocky 128 px original next to the Real-ESRGAN upscale](assets/shots/dk2/textures-before-after.webp)
+
+*The 128 px original (left) and the Real-ESRGAN upscale (right).*
+
+![A pile of gold coins: the original, and an AI upscale that turned the coins into blobs](assets/shots/dk2/coins-upscale.webp)
+
+*Gold pile: the original, and the AI upscale that turned the coins into blobs.*
+
+<details>
+<summary>Notes</summary>
+
+**A project for learning, not for shipping**
+
+- Marco: the goal is "learning how to build with AI"
+- Textures under 128 px upscaled, then back to 128 for the engine
+- Smoke and sparkles became hard strings; water caustics flickered
+- Small things must be drawn, not enlarged
+
+</details>
+
+## 12. Back to the timeline: tools and a client
+
+![A hero in the browser model viewer: her cape simulated as cloth and her hair as strands, in the game's hero-screen scene](assets/shots/watcher-tools/cloth-hair.webp)
+
+*watcher-tools: the model viewer, cloth simulated on the GPU, hair as strands (still rough).*
+
+![A 3D battle stage on snow and ice, built in Godot](assets/shots/watcher-sandbox/battle-snow-stage.webp)
+
+*watcher-sandbox (not the farming game): a 3D battle stage built in Godot from the game's own models.*
+
+![watcher-timeline led to watcher-tools, which led to watcher-sandbox](assets/slides/12.webp)
+
+<details>
+<summary>Notes</summary>
+
+**The tools started inside the timeline (10-27)**
+
+- **11-20:** a Blender add-on imports the heroes (glTF)
+- **11-21:** watcher-sandbox, the Godot rebuild of the game client
+- **11-22:** the tools move out, with their own coordinator
+- Cloth on the GPU in the browser (WebGPU)
+- Hair strands work, but need human work to blend in
+
+</details>
+
+## 13. Separate owners need to talk
+
+agent-bus (11-24): a message bus, so agents on different machines and accounts can talk, and I can watch them.
+
+1. The timeline coordinator owns the tools as a sub-folder. The sandbox asks it the reverse-engineering questions.
+2. 11-22: the tools move into their own repo, with a new agent as owner. Timeline and sandbox ask it over agent-bus.
+
+Each coordinator stays the specialist for its own field.
+
+![The agent-bus monitor: four agents online; in a help channel one agent asks about a breaking change, the owner acks and answers, another posts a status to all](assets/shots/agent-bus/monitor-channel.webp)
+
+*The bus monitor (demo agents): I watch them talk and can post to all.*
+
+<details>
+<summary>Notes</summary>
+
+**From one coordinator doing everything to specialists**
+
+- Tools: from sub-folder to own repo and owner
+- v0.1 to v0.3 in 3 days; a web UI and a VS Code extension show the traffic, broadcast, and partly busy or idle
+- Built as much to see how agents communicate
+- This talk was researched the same way: one coordinator asked the others
+
+</details>
+
+## 14. More capacity, then better delegation
+
+A paid plan from 11-12, upgraded twice in two weeks to the top flat-rate plan: volume jumped. Fable, a costlier Claude model than Opus, was tried and dropped for cost. What lasted: Sonnet workers with better briefs.
+
+![More capacity, then better delegation](assets/slides/14.webp)
+
+<details>
+<summary>Notes</summary>
+
+**Jump after the plan upgrades**
+
+- Callouts: peak days, counted from data
+- Small atomic commits by rule
+- Fable: design reviews, a few commits 11-20 and 11-22, then banned for cost
+- No amounts, on purpose
+
+</details>
+
+## 15. Incidents become rules
+
+From the lessons-learned table in my written working rules.
+
+![Incidents become rules](assets/slides/15.webp)
+
+<details>
+<summary>Notes</summary>
+
+**Each rule cost real time once**
+
+- 12-02: about 9 agents exhausted the RAM
+- Worktrees: the cd failure ran a reset in main
+- Fresh workers also save tokens
+- Full list of rules in the backup
+
+</details>
+
+## 16. Back to Watcher: shared code, one owner
+
+### The backend, and a shared library
+
+1. open-watcher-server (11-28): a private protocol research server. Emulating the backend looked easier than rebuilding the client.
+2. Bugs go both ways between client and server, e.g. forge counts.
+3. About 12-14 the hero card rendering becomes a library owned by tools. Timeline and server copy it in but don't maintain it: a bug is fixed once.
+
+![The Watcher of Realms projects and what they share: the tools own the hero card library and the codec; client and server report bugs to each other](assets/slides/16.webp)
+
+<details>
+<summary>Notes</summary>
+
+**Shared code, one owner**
+
+- Hero card = the card for a game hero
+- The timeline imports the library at a pinned commit
+- Bugs found by the client or server go to the owner
+- Fixed once, copied in everywhere
+
+</details>
+
+## 17. Chat stops being the task queue
+
+- 12-15: Lanes, a self-hosted task board. Chat had become too complex to follow
+- The agents work through its boards as MCP bot accounts. MCP is a standard way to give an agent tools
+
+![A Lanes board with four lists of cards](assets/shots/lanes/board-light.webp)
+
+*A Lanes board: the agents work through its cards.*
+
+![How I give the work now: a shell per repo, Remote Control, Lanes cards, by voice](assets/slides/17.webp)
+
+<details>
+<summary>Notes</summary>
+
+**Visible state instead of a chat scroll**
+
+- Before: typing into a chat, then VS Code
+- VS Code kept getting OOM-killed: a Claude shell per repo now
+- Remote Control: steer a session from another device
+- Create or update a card, and the agent picks up the work
+- Lately voice: text-to-speech reads the reply, I dictate
+
+</details>
+
+## 18. Meanwhile, in the homelab
+
+"I went fully nuts": puppet, my homelab config since 2019, got an agent of its own (first AI commit 10-28), running in parallel.
+
+- Useful electricity data: hand-kept spreadsheets became a database with Grafana dashboards
+- Reliable operations: out-of-disk errors fixed for good, almost every machine on Arch, tested backups to a write-once bucket
+- *Puppet: 40 commits in 2025, 357 in 2026*
+
+![Grafana panels: hourly household consumption and the spot electricity price over seven days](assets/shots/homelab/electricity-consumption-spot.webp)
+
+*Hourly household consumption (P1 meter) against the Nord Pool spot price, last 7 days.*
+
+<details>
+<summary>Notes</summary>
+
+**Own agent, in parallel**
+
+- Spreadsheets to energy DB: spot prices, meter data
+- Weekly docker prune, orphans, timer status to Prometheus
+- Backups: write-once bucket, restore tests
+
+</details>
+
+## 19. Back to DK2: rebuilt with specialised models
+
+Back to the coin blobs: enlarging wasn't enough. 12-19 and 12-20: the renderer is a fork of Flame now (native 1440p), and the art comes from models on my own GPU.
+
+### The toolbox, all local
+
+- ComfyUI runs local image and 3D models; my scripts drive it through its API
+- FLUX.2 klein: images and image edits
+- Pixal3D: pictures from several views to a 3D mesh
+- BiRefNet cut-outs, headless Blender for clean-up and rig
+
+### The coins, in three rounds
+
+- Code finds each coin and draws it
+- "Mystical symbols, chipped edges": sigils
+- A medallion I sent: 16 FLUX coin faces, stamped onto the coins
+
+![A pile of gold coins: the original, a blurry AI upscale, and the final version drawn from FLUX coin faces](assets/shots/dk2/coins-evolution.webp)
+
+*Gold pile: the original, the AI upscale that made blobs, and the final version from 16 FLUX coin faces.*
+
+Code for structure, a generator for the art. Concepts from text alone were "completely off".
+
+<details>
+<summary>Notes</summary>
+
+**From upscaling to regenerating**
+
+- Everything on an AMD GPU (16 GB): one heavy job at a time
+- "The coins are perfect", later "amazing in game"
+- Went wrong: painted sheets gave flat facets; disagreeing views gave a troll two pairs of arms
+- Flame fork: native 1440p since 12-20
+
+</details>
+
+## 20. One creature, end to end: the Warlock
+
+1. The 1999 model, rendered in Blender with our own add-on
+2. Concept: my modeling sheet, made by hand with Gemini
+3. FLUX edits: staff removed, hair combed flat (the first 3D run made horns of it)
+4. Pixal3D: 3 views in, about 4 M triangles out
+5. Clean-up to 120k triangles, smoothing, rigged on the original skeleton: all 41 game clips play
+6. Mine: the sheet, the picks, and the last hand edit in Nomad Sculpt, a sculpting app
+
+![Four panels: the 1999 Warlock model, a modeling sheet with a staff, a FLUX edit without staff and with flat hair, and the Pixal3D mesh](assets/shots/dk2/dark-wizard.webp)
+
+![Four panels of the generated Warlock: the raw Pixal3D mesh, cleaned, cleaned with facet smoothing, and rigged holding his staff](assets/shots/dk2/dark-wizard-clean.webp)
+
+*From the 1999 model to a model the game can animate. Still open: holes at the sleeve cuffs.*
+
+<details>
+<summary>Notes</summary>
+
+**The human parts stay**
+
+- Sheet by hand in Gemini; I pick results and make the art calls
+- Run by Sonnet workers, coordinated by Opus
+- Hair tufts became horns, so combed flat
+- Sleeve-cuff holes still being fixed
+
+</details>
+
+## 21. Let a model write the prompt
+
+- Meta prompting: one model writes the prompt for another
+- Why: small, specialised models need every relevant detail spelled out, or they bring side effects. Listing them by hand got too hard
+- The coin prompts were written by Claude. The character-sheet prompts too, tuned on measured Pixal3D results
+
+> A single ancient hand-struck gold coin seen exactly from above … a horned demon face … a ring of strange occult glyphs …
+
+An excerpt of the FLUX coin prompt, written by Claude.
+
+- A hybrid proof of concept (12-19): cloud models write a run sheet and judge; a small local model, gpt-oss:20b under opencode, executes it
+- Its second run finished in 19 minutes, but missed a FAIL in its own summary
+
+> Small models execute, they don't judge.
+
+<details>
+<summary>Notes</summary>
+
+**Models write prompts; someone else judges**
+
+- e.g. "analyse this picture, write the prompt that makes model Y include that character"
+- Sheet prompts: painted sheet, rendered turnaround (rounder), stylised (flat panels back), separate shape and style sets
+- Run 1 trusted a stale status line, so the scripts changed
+- LoRA fine-tuning: planned, not run
+
+</details>
+
+## 22. Today: one workflow across all projects
+
+![Coordinator, worker, reviewer and second opinion, merging to main; Lanes and the agent bus around them; one review catch and where my judgement sits](assets/slides/22.webp)
+
+<details>
+<summary>Notes</summary>
+
+**Each project runs this stack**
+
+- Coordinator plans and merges; fresh workers, own worktrees
+- Reviewer checks against the original brief
+- **Sol:** permanent reviewer since 11-09; coded when quota was left near a reset
+- Dependent projects talk over the agent-bus
+- The limit is me: what I can judge
+
+</details>
+
+## 23. And at work?
+
+Adoption is growing. The big question is how far it is practicable.
+
+### Investigations
+
+Already work really well.
+
+### Changes
+
+Much harder. They often touch areas I'm still learning, so I can't judge the generated code well, and the review load moves to my colleagues.
+
+At home I own the domain and a second model family reviews. At work AI reviews exist, but no policy lets them replace a human reviewer, so more and bigger changes still land on people.
+
+> How do we share that load fairly?
+
+<details>
+<summary>Notes</summary>
+
+**Investigations: shine at work**
+
+- Changes: can't judge generated code, so a colleague does; unfair
+- Home: other model family reviews
+- Work: AI reviews exist, no policy lets them replace a human
+- No answer; want yours
+
+</details>
+
+## 24. What stayed the same
+
+It grows like a human team: boards, reviews, owners of shared code, a message bus. Some of it was other people's advice; most just followed naturally.
+
+- Small changes, merged fast
+- Written rules where the agents read them; every incident becomes a rule
+- Independent review, a second model family on complex and security code
+
+> The real bottleneck: my judgement.
+
+Caveat: building got so cheap that I forget to look for existing tools first. And when I do find one (Flame, the DK2 renderer, saved real work), forking is so cheap that I don't wait for upstream.
+
+<details>
+<summary>Notes</summary>
+
+**Tools changed; values stayed**
+
+- Small changes, less is more, review everything
+- Grew into a human team: boards, review, owners, bus
+- Each step moved the bottleneck; now it is judging the output
+- Caveat: build so cheap I skip the search, fork instead of waiting
+- Lanes, agent-bus: deliberate builds
+
+</details>
+
+## 25. Backup
+
+Projects, model mix, the rules, the gallery, numbers
+
+<details>
+<summary>Notes</summary>
+
+**For questions: the inventories and charts**
+
+- Project swimlanes with commit counts
+- Which model wrote the commits
+- The full rules timeline
+- The Watcher gallery, and numbers
+
+</details>
+
+## 26. Projects since Oct 20
+
+![Projects since Oct 20](assets/slides/26.webp)
 
 <details>
 <summary>Notes</summary>
@@ -145,26 +645,36 @@ Workarounds Claude needed for HistropediaJS became a changelog for its authors (
 
 </details>
 
-## 7. One project leads to the next
+## 27. Which model wrote it
 
-From 11-09 the complexity grew.
-
-![How one project led to the next, all ending in Lanes](assets/slides/07.webp)
+![Which model wrote it](assets/slides/27.webp)
 
 <details>
 <summary>Notes</summary>
 
-**Each project led to the next**
+**Co-author trailers per week**
 
-- Timeline data typed by hand, so game files
-- Models extracted, so Godot rebuild
-- Emulate backend, not rebuild client
-- **agent-bus:** machines and accounts must talk; its web UI and VS Code extension let me watch, broadcast, partly see busy/idle
-- **Lanes:** too complex for chat; agents are MCP bot accounts
+- Opus first; Sonnet workers from mid-Nov
+- Fable: design reviews, a few commits 11-20, 11-22, then not again
+- **Sol** reviews complex and security tasks since 11-09
+- Reviews leave no trailers: undercount
 
 </details>
 
-## 8. What the chain built
+## 28. How the rules grew
+
+![How the rules grew](assets/slides/28.webp)
+
+<details>
+<summary>Notes</summary>
+
+**Dated rules, each after something went wrong**
+
+- Strip on top: dates
+
+</details>
+
+## 29. What the Watcher projects built
 
 ![A hero in the browser model viewer: her cape simulated as cloth and her hair as strands, in the game's hero-screen scene](assets/shots/watcher-tools/cloth-hair.webp)
 
@@ -196,396 +706,9 @@ From 11-09 the complexity grew.
 
 </details>
 
-## 9. Commit volume, Oct 24 to Dec 20
+## 30. Numbers
 
-![Commit volume, Oct 24 to Dec 20](assets/slides/09.webp)
-
-<details>
-<summary>Notes</summary>
-
-**Jump after plan upgrades in November**
-
-- Callouts: peak days, counted from data
-- Small atomic commits by rule
-
-</details>
-
-## 10. Which model wrote it
-
-![Which model wrote it](assets/slides/10.webp)
-
-<details>
-<summary>Notes</summary>
-
-**Co-author trailers per week**
-
-- Opus first; Sonnet workers from mid-Nov
-- Fable: design reviews, a few commits 11-20, 11-22, then not again
-- **Sol** reviews complex and security tasks since 11-09
-- Reviews leave no trailers: undercount
-
-</details>
-
-## 11. How the setup evolved
-
-![Four stages of the setup, from a chatbot to a swarm of coordinators, and below them five ways I give the work](assets/slides/11.webp)
-
-<details>
-<summary>Notes</summary>
-
-**Next key: next stage**
-
-- **10-24:** one agent in the repo
-- Prompts in VS Code, then Claude shell per repo (VS Code got OOM-killed)
-- Then Remote Control, Lanes cards
-- Lately voice, on a walk with the dog
-- Next slide: one coordinator
-
-</details>
-
-## 12. The stack today
-
-![Coordinator, worker, reviewer and second opinion, merging to main; Lanes and the agent bus around them](assets/slides/12.webp)
-
-<details>
-<summary>Notes</summary>
-
-**Each project runs this stack**
-
-- Coordinator plans and merges
-- Fresh workers, own worktrees
-- Reviewer checks against the original brief
-- **Sol** (GPT 6.1): permanent reviewer since 11-09; coded when quota was left near a reset
-- Dependent projects talk over agent bus
-
-</details>
-
-## 13. The swarm in practice
-
-### How it formed
-
-1. The timeline coordinator owns the tools as a sub-folder. The sandbox asks it the reverse-engineering questions.
-2. From 11-22 the tools move out. A new agent owns them; timeline and sandbox ask it over agent-bus.
-3. About 12-14 the hero card rendering becomes a library owned by tools. Server and timeline copy it in but don't maintain it: a bug is fixed once.
-
-![The agent-bus monitor: four agents online; in a help channel one agent asks about a breaking change, the owner acks and answers, another posts a status to all](assets/shots/agent-bus/monitor-channel.webp)
-
-The bus monitor (demo agents): I watch them talk and can post to all.
-
-Each coordinator stays the specialist for its own field.
-
-This talk was researched the same way: one coordinator asked the others.
-
-![The Watcher of Realms coordinators, the agent-bus agent and puppet, with the messages they send each other](assets/slides/13.webp)
-
-<details>
-<summary>Notes</summary>
-
-**Specialist per field**
-
-- Tools: from sub-folder to own repo and owner
-- Hero card library: a bug fixed once
-- agent-bus agent takes issues from the bus; puppet deploys
-- Bus monitor: who talks, partly busy or idle, broadcast
-- Talk researched the same way
-
-</details>
-
-## 14. How the rules grew
-
-![How the rules grew](assets/slides/14.webp)
-
-<details>
-<summary>Notes</summary>
-
-**Dated rules, each after something went wrong**
-
-- Strip on top: dates
-
-</details>
-
-## 15. Every rule has an incident
-
-From the "Lessons learned" table in ways-of-working.
-
-![Every rule has an incident](assets/slides/15.webp)
-
-<details>
-<summary>Notes</summary>
-
-**Each rule cost real time once**
-
-- Docs say what happened; you decide if it pays
-
-</details>
-
-## 16. Reviews pay
-
-Concrete catches, not theory.
-
-![Reviews pay](assets/slides/16.webp)
-
-<details>
-<summary>Notes</summary>
-
-**Concrete catches**
-
-- Sol repeatedly found what Sonnet missed on safety code
-- Lanes: profile first, then optimise
-
-</details>
-
-## 17. Economics
-
-- Tokens drove the model rules
-- A paid plan, upgraded twice in two weeks, to the top flat-rate plan
-- Then Sonnet workers with better briefs, not bigger models
-- Sol runs on a different budget, and hit its own limit on 12-16
-- Host RAM is now the bottleneck, not the model
-
-![The same wood in spring, summer, autumn and winter, as four pixel-art panels](assets/shots/sandbox-game/four-seasons.webp)
-
-![A pixel-art camp with a campfire next to a lake, on a summer morning](assets/shots/sandbox-game/camp.webp)
-
-*What the tokens bought: sandbox-game, a Godot farming game set in North Frisia in 1750. 2,116 commits in two weeks.*
-
-<details>
-<summary>Notes</summary>
-
-**No amounts, on purpose**
-
-- Mid-Nov commit jump matches plan upgrades
-
-</details>
-
-## 18. The homelab, finally done right
-
-"I went fully nuts": an agent of its own, running in parallel.
-
-- Hand-kept spreadsheets became an electricity database with Grafana
-- Fixes in my own old code and in the Puppet config
-- Out-of-disk errors fixed for good
-- Almost every machine moved to Arch
-- Forgejo, Immich, Nextcloud, tested backups to GCS, TrueNAS monitoring
-- *Puppet: 40 commits in 2025, 357 in 2026*
-
-![Grafana panels: hourly household consumption and the spot electricity price over seven days](assets/shots/homelab/electricity-consumption-spot.webp)
-
-*Hourly household consumption (P1 meter) against the Nord Pool spot price, last 7 days.*
-
-<details>
-<summary>Notes</summary>
-
-**Own agent, in parallel**
-
-- Spreadsheets to energy DB: spot prices, meter data
-- Weekly docker prune, orphans, timer status to Prometheus
-- Backups: write-once bucket, restore tests
-
-</details>
-
-## 19. LLMs inside the game
-
-sandbox-game uses LLMs as the backend for its villagers.
-
-- Daily routines: fixed activities and shop hours
-- Gossip they pass on and weigh against their own background story
-- A free chat with each villager, answered by an LLM from all that information
-
-<!-- -->
-
-- **11-06** a local test LLM and the first villager chat
-- **11-15** routines, gossip, opinions, deeds
-- **11-16** relationships
-
-![A villager in the rain next to a campfire, with a speech bubble, in two art styles side by side](assets/shots/sandbox-game/villager-bubbles.webp)
-
-*A villager with a speech bubble, in the 32 px and the classic art.*
-
-![A chat window in the pixel-art game: the player asks the villager Antje Boysen about cheese](assets/shots/sandbox-game/npc-chat.webp)
-
-*A free chat with a villager, answered by an LLM.*
-
-<details>
-<summary>Notes</summary>
-
-**Most interesting part of sandbox-game**
-
-- Villagers run on LLMs; gossip weighed against background story
-- Free chat: LLM gets all of it
-- 11-06 local test LLM, 11-15 routines, 11-16 relationships
-
-</details>
-
-## 20. Beyond code
-
-### julenisse
-
-Nightly Christmas-elf letters for my kids, in Swedish and German. Printables from Python SVG, paintings from Gemini.
-
-![A girl elf in a pale blue coat and white knitted hat skating on a frozen lake under the northern lights](assets/shots/julenisse/snoflingis.webp)
-
-*Snöflingis (she), the family's julenisse: a Gemini painting from Christmas 2025.*
-
-### Dungeon Keeper 2
-
-The playground for learning to build with AI: Ghidra, ComfyUI with Real-ESRGAN and FLUX, image to 3D, headless Blender.
-
-### Local models
-
-Images and 3D meshes come from ComfyUI and Pixal3D on my own GPU. Side experiment: local-harness, where cloud models write run sheets and a local model executes them. Still unused.
-
-<details>
-<summary>Notes</summary>
-
-**Goal: learn to build with AI; DK2 is the playground**
-
-- Local models: ComfyUI, Pixal3D for images, meshes
-- local-harness: side experiment, barely use a local LLM
-
-</details>
-
-## 21. DK2: the Warlock
-
-![Four panels: the 1999 Warlock model, a modeling sheet with a staff, a FLUX edit without staff and with flat hair, and the Pixal3D mesh](assets/shots/dk2/dark-wizard.webp)
-
-*From the 1999 model to the generated mesh.*
-
-1. The 1999 model, rendered in Blender with our own add-on
-2. Concept: my modeling sheet, made by hand with Gemini
-3. FLUX image edits: staff removed, hair combed flat (the first 3D run made horns of it)
-4. Pixal3D multi-view: 3 views in, about 4 M triangles out
-
-Next slide: clean-up and the rig.
-
-<details>
-<summary>Notes</summary>
-
-**One creature, start to finish**
-
-- 1999 model, Blender add-on
-- Modeling sheet: by hand, with Gemini
-- Hair tufts became horns, so combed flat
-- Pixal3D: 3 views, about 4 M triangles
-
-</details>
-
-## 22. DK2: the Warlock, rigged
-
-![Four panels of the generated Warlock: the raw Pixal3D mesh, cleaned, cleaned with facet smoothing, and rigged holding his staff](assets/shots/dk2/dark-wizard-clean.webp)
-
-*From the raw mesh to a model the game can animate.*
-
-1. Clean-up: from 4 M triangles down to 120k
-2. Facet smoothing rounds off Pixal3D's flat facets
-3. Rigged on the original 1999 skeleton, the hand closed around the staff
-4. Plays all 41 of the game's own animation clips
-
-Still open: holes at the sleeve cuffs, and my hand edit in Nomad Sculpt.
-
-<details>
-<summary>Notes</summary>
-
-**From mesh to game model**
-
-- 4 M triangles down to 120k
-- Smoothing hides the generated facets
-- Original skeleton: all 41 game clips play
-- Sleeve-cuff holes still being fixed
-- Last step is mine: Nomad Sculpt
-
-</details>
-
-## 23. Now: back to modding
-
-- Replacing Dungeon Keeper 2's rendering engine: native 1440p since 12-20
-- ComfyUI and Pixal3D make the textures and models on my own GPU
-- A side experiment: local-harness, cloud models write the run sheet and a local model runs it (still unused)
-- Meta prompting: one model writes the prompt for another. Small, specialised models need every relevant detail spelled out, or they bring side effects
-- LoRA fine-tuning is next
-
-> From asking a chatbot for answers to running my own models.
-
-![Two game textures: the original 128 px version, blocky, next to the 1024 px AI upscale](assets/shots/dk2/textures-before-after.webp)
-
-*The original 128 px game textures (left) and the 1024 px Real-ESRGAN upscale (right).*
-
-![A pile of gold coins: the original, a blurry AI upscale, and the final version drawn from FLUX coin faces](assets/shots/dk2/coins-evolution.webp)
-
-*Gold pile: the original, an AI upscale that turned the coins into blobs, and the final version from 16 FLUX coin faces.*
-
-<details>
-<summary>Notes</summary>
-
-**The circle closes**
-
-- Images and meshes on my own GPU
-- Language models still cloud; gpt-oss only a side experiment
-- One of my newest habits: models write prompts for other models
-- e.g. "analyse this picture, write the prompt that makes model Y include that character"
-- Why: listing every detail by hand gets too hard
-
-</details>
-
-## 24. And at work?
-
-Adoption is growing. The big question is how far it is practicable.
-
-### Investigations
-
-Already work really well.
-
-### Changes
-
-Much harder. They often touch areas I'm still learning, so I can't judge the generated code well, and the review load moves to my colleagues.
-
-At home I own the domain and a second model family reviews. At work AI reviews exist, but no policy lets them replace a human reviewer, so more and bigger changes still land on people.
-
-> How do we share that load fairly?
-
-<details>
-<summary>Notes</summary>
-
-**Investigations: shine at work**
-
-- Changes: can't judge generated code, so a colleague does; unfair
-- Home: other model family reviews
-- Work: AI reviews exist, no policy lets them replace a human
-- No answer; want yours
-
-</details>
-
-## 25. Takeaways
-
-It grows like a human team: boards, reviews, owners of shared code, a message bus. Some of it was other people's advice; most just followed naturally.
-
-- Write rules down where the agents read them
-- One coordinator, small fresh workers
-- Review everything; a second model family on complex and security code
-- Atomic commits, merge fast
-- Every incident becomes a rule
-- Spend tokens on reviews, not on bigger workers
-
-### Caveat
-
-It got so easy to build that I forget to look for existing tools first, and when I do find one, forking casually beats waiting for upstream (Flame for DK2).
-
-<details>
-<summary>Notes</summary>
-
-**Tools changed; values stayed**
-
-- Small changes, less is more, review everything
-- Grew into a human team: boards, review, owners, bus
-- Some advice from others, most followed
-- Caveat: build so cheap I skip the search, fork instead of waiting
-- Lanes, agent-bus: deliberate builds
-
-</details>
-
-## 26. Numbers
-
-![Numbers](assets/slides/26.webp)
+![Numbers](assets/slides/30.webp)
 
 <details>
 <summary>Notes</summary>

@@ -16,16 +16,14 @@
 .s-other { fill: var(--series-other); }
 
 .chart .segment { stroke: var(--bg); stroke-width: 2; }
-.chart .band { fill: var(--ink); }
 .chart .badge { fill: var(--ink); }
 .chart .badge-text { fill: var(--bg); font-weight: 700; font-size: 20px; text-anchor: middle; }
-.chart .zoom-link { fill: var(--surface); }
 .chart .marker { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 6 5; }
 .chart .dot { fill: var(--ink); }
 .chart .chart-title { font-size: 22px; fill: var(--muted); }
 .chart .tick { font-size: 20px; fill: var(--muted); }
 .chart .label { font-size: 22px; }
-.chart .label-strong { font-size: 22px; font-weight: 600; fill: var(--ink); }
+.chart .label-strong { font-size: 22px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 6px; }
 
 .chart .node rect { fill: var(--surface); stroke-width: 4; }
 .chart .node-game rect { stroke: var(--series-1); }
@@ -70,3 +68,4 @@
 .chart .edge-evolve { marker-end: url(#arrow-evolve); }
 .chart .edge-swarm { marker-end: url(#arrow-swarm); }
 .chart .edge-both-swarm { marker-start: url(#arrow-swarm); }
+.chart .edge-team { marker-end: url(#arrow-team); }

@@ -1,12 +1,12 @@
-// Slide 8 (commits per day, stacked by project) and slide 9 (co-author trailers per week by model).
+// Commits per day, stacked by project (the November chart), and co-author trailers per week by model (backup).
 (function () {
   const {el, createChart, dayNumber, monthDay, niceStep, legend, formatCount} = Svg;
   const {GIT_STATS: stats} = window;
-  const {markers, peaks} = window.EVENTS;
+  const {commitChartProjects, markers, peaks} = window.EVENTS;
 
   const WIDTH = 1440;
   const FIRST_DAY = "2026-10-24";
-  const TOP_PROJECT_COUNT = 7;
+  const LAST_DAY = "2026-11-27";
 
   function isoDays(first, last) {
     const days = [];
@@ -27,23 +27,17 @@
   }
 
   function drawCommitsPerDay() {
-    const svg = createChart("commits-chart", WIDTH, 700);
-    const box = {left: 70, right: WIDTH, top: 135, bottom: 570};
-    const days = isoDays(FIRST_DAY, stats.window.end);
+    const svg = createChart("commits-chart", WIDTH, 650);
+    const box = {left: 70, right: WIDTH, top: 135, bottom: 520};
+    const days = isoDays(FIRST_DAY, LAST_DAY);
 
-    const windowCommits = (project) => Object.entries(project.daily)
-      .filter(([day]) => day >= FIRST_DAY)
-      .reduce((sum, [, count]) => sum + count, 0);
-    const ranked = Object.values(stats.projects)
-      .map((project) => ({project, total: windowCommits(project)}))
-      .sort((a, b) => b.total - a.total);
-    const series = ranked.slice(0, TOP_PROJECT_COUNT).map(({project}, i) => ({
-      name: project.name, className: `s-${i + 1}`, daily: project.daily,
+    const series = commitChartProjects.map((id, i) => ({
+      name: stats.projects[id].name, className: `s-${i + 1}`, daily: stats.projects[id].daily,
     }));
-    const others = ranked.slice(TOP_PROJECT_COUNT).map(({project}) => project);
+    const others = Object.entries(stats.projects).filter(([id]) => !commitChartProjects.includes(id));
     series.push({
       name: "Other projects", className: "s-other",
-      daily: Object.fromEntries(days.map((day) => [day, others.reduce((sum, p) => sum + (p.daily[day] || 0), 0)])),
+      daily: Object.fromEntries(days.map((day) => [day, others.reduce((sum, [, p]) => sum + (p.daily[day] || 0), 0)])),
     });
 
     const dayTotals = days.map((day) => series.reduce((sum, s) => sum + (s.daily[day] || 0), 0));
@@ -74,15 +68,19 @@
 
     // Later markers get lower label rows, so a leader line never crosses another label.
     const ROW_HEIGHT = 27;
+    const CHAR_PX = 12;
     markers.forEach((marker, row) => {
       const markerX = x(marker.date) + slot / 2;
       const labelY = 24 + row * ROW_HEIGHT;
       el(svg, "line", {x1: markerX, x2: markerX, y1: labelY + 6, y2: box.bottom, class: "marker"});
-      el(svg, "text", {x: markerX + 8, y: labelY, class: "label"}, `${monthDay(marker.date)} ${marker.label}`);
+      const text = `${monthDay(marker.date)} ${marker.label}`;
+      const fitsRight = markerX + 8 + text.length * CHAR_PX < WIDTH;
+      el(svg, "text", fitsRight
+        ? {x: markerX + 8, y: labelY, class: "label"}
+        : {x: markerX - 8, y: labelY, "text-anchor": "end", class: "label"}, text);
     });
 
     // A callout goes right of its bar and above the stack when it fits, else left of the bar.
-    const CHAR_PX = 12;
     const CALLOUT_RISE_PX = 140;
     for (const peak of peaks) {
       const barX = x(peak.date) + slot / 2;
@@ -92,11 +90,11 @@
       const fitsRight = barX + 14 + text.length * CHAR_PX < WIDTH;
       el(svg, "text", fitsRight
         ? {x: barX + 14, y: barTop - CALLOUT_RISE_PX, class: "label-strong"}
-        : {x: barX - slot, y: barTop + 8, "text-anchor": "end", class: "label-strong"}, text);
+        : {x: barX - slot, y: barTop - 20, "text-anchor": "end", class: "label-strong"}, text);
     }
 
-    legend(svg, series.slice(0, 4).map((s) => ({label: s.name, className: s.className})), box.left, 640);
-    legend(svg, series.slice(4).map((s) => ({label: s.name, className: s.className})), box.left, 674);
+    legend(svg, series.slice(0, 4).map((s) => ({label: s.name, className: s.className})), box.left, 588);
+    legend(svg, series.slice(4).map((s) => ({label: s.name, className: s.className})), box.left, 622);
   }
 
   const MODEL_CLASS = {Opus: "s-1", Sonnet: "s-2", Haiku: "s-3", Fable: "s-8", Sol: "s-7"};

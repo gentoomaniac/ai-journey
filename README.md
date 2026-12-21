@@ -1,7 +1,7 @@
 # My AI journey
 
 A slide deck for a talk to colleagues: from copy and paste with Gemini to a coordinator with
-Sonnet workers, reviewers and a second model family, in about ten months. A static site: plain
+Sonnet workers, reviewers and a second model family, in about a year. A static site: plain
 HTML, CSS and JavaScript, no build step, no external requests, so it works offline.
 
 ## Open and present it
@@ -32,7 +32,7 @@ PDF: print from Chrome (A4 or any size, background graphics on). Every slide is 
 - `css/` has the theme colours (`theme.css`), the deck layout and print rules, and the chart styles.
 - `js/` has one file per concern: deck navigation, SVG helpers, the charts, the rules timeline and
   the list-shaped slides.
-- `data/events.js` is hand-written (phases, dated events, rules, lessons).
+- `data/events.js` is hand-written (the projects and markers of the commit chart, rules, lessons, the Gem rule, numbers).
   `data/git-stats.js` is generated. `data/projects.json` lists the repos to read.
 
 ## Regenerate the data

@@ -71,36 +71,49 @@ em { color: var(--accent); font-style: normal; font-weight: 600; }
 
 ul.big-list.takeaways { font-size: 34px; margin-top: 12px; }
 ul.big-list.takeaways li { margin-bottom: 12px; }
-.card.caveat { margin-top: 20px; border-left: 8px solid var(--series-4); }
-.caveat h3 { font-size: 26px; margin-bottom: 4px; }
-.card.caveat p { font-size: 28px; }
-.contrast.later { font-size: 24px; margin-top: 16px; }
-.later-row { display: flex; gap: 16px; align-items: center; margin-top: 16px; }
-.later-row .shot { flex: none; margin: 0; }
-.later-row .shot img { width: auto; height: 130px; }
-.later-row .contrast.later { margin-top: 0; }
 .contrast { font-size: 32px; color: var(--ink-2); margin-top: 32px; }
 .homelab { grid-template-columns: 7fr 6fr; margin-top: 8px; }
-.columns.economics { grid-template-columns: 7fr 5fr; align-items: start; }
-.columns.now { grid-template-columns: 1fr 640px; align-items: start; }
-.now ul.compact-list.large { font-size: 30px; margin-top: 8px; }
-.now .big-quote { font-size: 44px; }
-.now .shot img { width: auto; max-width: 100%; max-height: 330px; }
-.now .shot + .shot { margin-top: 16px; }
-.economics ul.big-list { font-size: 34px; margin-top: 16px; }
-.economics ul.big-list li { margin-bottom: 22px; }
-.economics .shot + .shot { margin-top: 16px; }
+.columns.pictures-right { grid-template-columns: 1fr 640px; align-items: start; }
+.pictures-right ul.compact-list.large { font-size: 30px; margin-top: 8px; }
+.pictures-right .big-quote { font-size: 44px; }
+.pictures-right .shot img { width: auto; max-width: 100%; max-height: 300px; }
+.pictures-right .shot + .shot { margin-top: 16px; }
 .columns.llm-npcs { grid-template-columns: 1fr 700px; align-items: start; }
 .llm-npcs .shot img { width: auto; max-width: 100%; }
-.swarm .shot img { width: auto; max-width: 100%; max-height: 170px; }
 .llm-npcs .chat img { max-height: 620px; }
-.llm-npcs .bubbles img { max-height: 190px; }
+.llm-npcs .bubbles img { max-height: 140px; }
 .llm-npcs .dated-list { margin: 28px 0; }
-.shot.warlock img { width: auto; max-width: 100%; max-height: 490px; margin: 0 auto; }
+.shot.warlock img { width: auto; max-width: 100%; max-height: 330px; margin: 0 auto; }
+.shot.warlock + .shot.warlock { margin-top: 10px; }
 .shot.warlock figcaption { text-align: center; }
-ol.chain { columns: 2; column-gap: 40px; margin-top: 20px; padding-left: 32px; }
-ol.chain li { break-inside: avoid; font-size: 26px; margin-bottom: 10px; }
+ol.chain { margin-top: 0; padding-left: 32px; }
+ol.chain li { font-size: 26px; margin-bottom: 12px; }
+.columns.warlock-columns { grid-template-columns: 1fr 700px; align-items: start; margin-top: 12px; }
+.columns.toolbox { margin-top: 4px; margin-bottom: 12px; }
+.toolbox .card p, .toolbox .card li { font-size: 25px; }
+.toolbox .card li { margin-bottom: 8px; }
+.shot.coins img { width: auto; max-width: 100%; max-height: 190px; margin: 0 auto; }
+.shot.coins figcaption { text-align: center; }
+.columns.prompt-columns { margin-top: 16px; }
+.prompt { margin: 24px 0 8px; padding: 18px 24px; background: var(--surface); border-left: 8px solid var(--accent); border-radius: 8px; font-size: 28px; font-style: italic; }
 .chain-next { font-size: 26px; color: var(--ink-2); margin-top: 8px; }
+.phase-list { list-style: none; padding: 0; margin: 48px 0 0; }
+.phase-list li { display: grid; grid-template-columns: 72px 560px 330px 1fr; align-items: center; font-size: 32px; margin-bottom: 52px; }
+.phase-list .badge { display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 28px; font-weight: 700; }
+.phase-list .when { color: var(--muted); font-size: 28px; }
+.columns.elves { grid-template-columns: 5fr 7fr; align-items: start; }
+.elves ul.compact-list { font-size: 32px; }
+ul.compact-list.nested { font-size: 26px; margin: -6px 0 18px 28px; }
+.columns.team { grid-template-columns: 1fr 700px; align-items: start; }
+.columns.games-back { grid-template-columns: 1fr 640px; align-items: start; }
+.shot-pair-tall { display: flex; gap: 20px; justify-content: flex-end; }
+.shot-pair-tall img { width: auto; height: 600px; }
+.big-quote.small-quote { font-size: 38px; }
+.columns.watcher-grows { gap: 32px; margin-top: 12px; }
+.columns.formed-columns { grid-template-columns: 1fr 720px; align-items: start; margin-top: 12px; }
+.formed-columns .formed ol { font-size: 29px; }
+.formed-columns .lead { font-size: 30px; font-weight: 600; color: var(--ink); margin: 24px 0 0; }
+.columns.lanes-intro { grid-template-columns: 1fr 520px; align-items: start; margin-bottom: 8px; }
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 24px; }
 .fact { background: var(--surface); border-radius: 12px; padding: 32px 28px; }
 .fact .big { font-size: 72px; font-weight: 700; color: var(--accent); line-height: 1.1; }
@@ -115,9 +128,7 @@ table.lessons { width: 100%; border-collapse: collapse; font-size: 27px; margin-
 .lessons td:first-child { width: 52%; }
 
 .first-agent { grid-template-columns: 5fr 7fr; }
-.lessons.compact { font-size: 22px; margin-top: 12px; }
-.lessons.compact td { padding: 6px 10px; }
-.lessons.compact td:first-child { width: 50%; }
+table.lessons.large { font-size: 32px; }
 .dated-list { list-style: none; padding: 0; }
 .dated-list li { display: grid; grid-template-columns: 100px 1fr; font-size: 30px; margin-bottom: 20px; }
 .dated-list b { color: var(--accent); }
@@ -233,8 +244,6 @@ body.show-notes .notes-overlay { display: block; }
 .formed h3 { font-size: 28px; }
 .formed ol { padding-left: 1.2em; font-size: 26px; line-height: 1.3; margin: 8px 0 16px; }
 .formed li { margin-bottom: 10px; }
-.swarm + .lead { font-size: 30px; font-weight: 600; color: var(--ink); margin: 8px 0 0; }
-.swarm ~ .shot-caption { margin-top: 2px; }
 
 /* Keep the counter and help hint clear of the notes panel. */
 body.show-notes .counter { bottom: calc(40% + 10px); }

@@ -1,6 +1,6 @@
 // Fills the list-shaped slides from window.EVENTS, so the facts live in data/events.js only.
 (function () {
-  const {gems, lessons, reviews, numbers, histropedia} = window.EVENTS;
+  const {gem, lessons, numbers} = window.EVENTS;
   const {GIT_STATS: stats} = window;
   const FIRST_AGENT_DAY = "2026-10-24";
 
@@ -8,24 +8,21 @@
     document.getElementById(id).innerHTML = html;
   }
 
-  fill("gems", gems.map((gem) => `
+  fill("gem", `
     <div class="card">
-      <h3>${Svg.escapeHtml(gem.name)}</h3>
-      <div class="label">In the Gem</div>
+      <h3>In the Gem</h3>
       <p>${Svg.escapeHtml(gem.then)}</p>
-      <div class="label">Today, in CLAUDE.md and the code style</div>
+    </div>
+    <div class="card">
+      <h3>Today, in CLAUDE.md</h3>
       <p>${Svg.escapeHtml(gem.now)}</p>
-    </div>`).join(""));
+    </div>`);
 
   fill("lessons", lessons.map((lesson) => `
     <tr><td>${Svg.escapeHtml(lesson.happened)}</td><td>${Svg.escapeHtml(lesson.rule)}</td></tr>`).join(""));
 
-  fill("histropedia", histropedia.map((row) => `
-    <tr><td>${Svg.escapeHtml(row.before)}</td><td>${Svg.escapeHtml(row.after)}</td></tr>`).join(""));
-
   const fact = (item) => `
     <div class="fact"><div class="big">${Svg.escapeHtml(item.big)}</div><div class="text">${Svg.escapeHtml(item.text)}</div></div>`;
-  fill("reviews", reviews.map(fact).join(""));
 
   // Counted from the git stats; only the typed facts in EVENTS.numbers are not.
   const commitsPerProject = Object.values(stats.projects).map((project) => Object.entries(project.daily)
