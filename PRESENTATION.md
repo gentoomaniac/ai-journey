@@ -476,7 +476,7 @@ Next: clean-up, UVs, a rig onto the original skeleton, a hand edit in Nomad Scul
 - Replacing Dungeon Keeper 2's rendering engine: native 1440p since 12-20
 - ComfyUI and Pixal3D make the textures and models on my own GPU
 - A side experiment: local-harness, cloud models write the run sheet and a local model runs it (still unused)
-- Meta prompting: one model writes the prompt for another ("analyse this picture, write the prompt that makes model Y include that character")
+- Meta prompting: one model writes the prompt for another. Small, specialised models need every relevant detail spelled out, or they bring side effects
 - LoRA fine-tuning is next
 
 > From asking a chatbot for answers to running my own models.
@@ -497,6 +497,8 @@ Next: clean-up, UVs, a rig onto the original skeleton, a hand edit in Nomad Scul
 - Images and meshes on my own GPU
 - Language models still cloud; gpt-oss only a side experiment
 - One of my newest habits: models write prompts for other models
+- e.g. "analyse this picture, write the prompt that makes model Y include that character"
+- Why: listing every detail by hand gets too hard
 
 </details>
 
