@@ -380,15 +380,16 @@
       </g>
     </svg>
     <div class="formed">
-      <h3>The backend, and a shared library</h3>
+      <h3>The backend, the Discord archive, a shared library</h3>
       <ol>
         <li>open-watcher-server (11-28): a private protocol research server. Emulating the backend looked easier than rebuilding the client.</li>
         <li>Bugs go both ways between client and server, e.g. forge counts.</li>
+        <li>12-04: the tools archive the game's official Discord announcements since 2020 (2,637 posts). Sol sorts them; scripts extract banners, hero debuts and skins, each with its quote. The timeline gets them as data.</li>
         <li>About 12-14 the hero card rendering becomes a library owned by tools. Timeline and server copy it in but don't maintain it: a bug is fixed once.</li>
       </ol>
     </div>
   </div>
-  <aside class="notes"><p class="cue">Shared code, one owner</p><ul><li>Hero card = the card for a game hero</li><li>The timeline imports the library at a pinned commit</li><li>Bugs found by the client or server go to the owner</li><li>Fixed once, copied in everywhere</li></ul></aside>
+  <aside class="notes"><p class="cue">Shared code, one owner</p><ul><li>Hero card = the card for a game hero</li><li>The timeline imports the library at a pinned commit</li><li>Bugs found by the client or server go to the owner</li><li>Fixed once, copied in everywhere</li><li>Discord: once typed in by hand, now archived and extracted</li><li>Images read by the coordinator when asked, no OCR</li></ul></aside>
 </section>
 
 <!-- phase 4 · chat stops being the task queue -->

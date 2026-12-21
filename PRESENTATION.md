@@ -389,11 +389,12 @@ From the lessons-learned table in my written working rules.
 
 ## 16. Back to Watcher: shared code, one owner
 
-### The backend, and a shared library
+### The backend, the Discord archive, a shared library
 
 1. open-watcher-server (11-28): a private protocol research server. Emulating the backend looked easier than rebuilding the client.
 2. Bugs go both ways between client and server, e.g. forge counts.
-3. About 12-14 the hero card rendering becomes a library owned by tools. Timeline and server copy it in but don't maintain it: a bug is fixed once.
+3. 12-04: the tools archive the game's official Discord announcements since 2020 (2,637 posts). Sol sorts them; scripts extract banners, hero debuts and skins, each with its quote. The timeline gets them as data.
+4. About 12-14 the hero card rendering becomes a library owned by tools. Timeline and server copy it in but don't maintain it: a bug is fixed once.
 
 ![The Watcher of Realms projects and what they share: the tools own the hero card library and the codec; client and server report bugs to each other](assets/slides/16.webp)
 
@@ -406,6 +407,8 @@ From the lessons-learned table in my written working rules.
 - The timeline imports the library at a pinned commit
 - Bugs found by the client or server go to the owner
 - Fixed once, copied in everywhere
+- Discord: once typed in by hand, now archived and extracted
+- Images read by the coordinator when asked, no OCR
 
 </details>
 
