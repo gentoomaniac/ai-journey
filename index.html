@@ -32,7 +32,7 @@
     <li><span class="badge">4</span><b>Controlling the system</b><span class="when">December</span><span>Capacity, rules, a task queue</span></li>
     <li><span class="badge">5</span><b>Local models and judgement</b><span class="when">Dec 19 on</span><span>Judging what small models make</span></li>
   </ol>
-  <aside class="notes"><p class="cue">Five phases, one bottleneck after the other</p><ul><li>Copying answers, then keeping context</li><li>Then coordinating specialists, then controlling the system</li><li>Now: judging the output</li><li>Small changes and review stayed the same</li></ul></aside>
+  <aside class="notes"><p class="cue">Five phases, one bottleneck after the other</p><ul><li>Copying answers, then keeping context</li><li>Then coordinating specialists, then controlling the system</li><li>Now: the checks that need a human</li><li>Small changes and review stayed the same</li></ul></aside>
 </section>
 
 <!-- phase 1 · christmas elves -->
@@ -621,7 +621,7 @@
   <div class="columns two">
     <div class="card">
       <h3>Investigations</h3>
-      <p>Already work really well.</p>
+      <p>Already work really well. A build pipeline kept failing with no useful error: the AI dug through the logs and found a cache entry pointing at a file that was already deleted. A second, unrelated failure surfaced on the way; it kept the two apart and wrote the report.</p>
     </div>
     <div class="card">
       <h3>Changes</h3>
@@ -630,7 +630,7 @@
   </div>
   <p class="contrast">At home I own the domain and a second model family reviews. At work AI reviews exist, but no policy lets them replace a human reviewer, so more and bigger changes still land on people.</p>
   <p class="big-quote">How do we share that load fairly?</p>
-  <aside class="notes"><p class="cue">Investigations: shine at work</p><ul><li>Changes: can't judge generated code, so a colleague does; unfair</li><li>Home: other model family reviews</li><li>Work: AI reviews exist, no policy lets them replace a human</li><li>No answer; want yours</li></ul></aside>
+  <aside class="notes"><p class="cue">Investigations: shine at work</p><ul><li>Example: broken build cache, then an unrelated second failure; the report was written by Claude</li><li>Changes: can't judge generated code, so a colleague does; unfair</li><li>Home: other model family reviews</li><li>Work: AI reviews exist, no policy lets them replace a human</li><li>No answer; want yours</li></ul></aside>
 </section>
 
 <!-- closing · what stayed the same -->
@@ -642,9 +642,10 @@
     <li>Written rules where the agents read them; every incident becomes a rule</li>
     <li>Independent review, a second model family on complex and security code</li>
   </ul>
-  <p class="big-quote">The real bottleneck: my judgement.</p>
+  <p class="big-quote">The bottleneck: whatever needs a human to test, verify or give an opinion.</p>
+  <p class="contrast">Many things run in parallel, so that easily turns into overload.</p>
   <p class="contrast">Caveat: building got so cheap that I forget to look for existing tools first. And when I do find one (Flame, the DK2 renderer, saved real work), forking is so cheap that I don't wait for upstream.</p>
-  <aside class="notes"><p class="cue">Tools changed; values stayed</p><ul><li>Small changes, less is more, review everything</li><li>Grew into a human team: boards, review, owners, bus</li><li>Each step moved the bottleneck; now it is judging the output</li><li>Caveat: build so cheap I skip the search, fork instead of waiting</li><li>Lanes, agent-bus: deliberate builds</li></ul></aside>
+  <aside class="notes"><p class="cue">Tools changed; values stayed</p><ul><li>Small changes, less is more, review everything</li><li>Grew into a human team: boards, review, owners, bus</li><li>Each step moved the bottleneck; now it is what needs a human to test, verify or decide</li><li>Caveat: build so cheap I skip the search, fork instead of waiting</li><li>Lanes, agent-bus: deliberate builds</li></ul></aside>
 </section>
 
 <!-- backup -->

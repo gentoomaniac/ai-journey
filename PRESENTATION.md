@@ -43,7 +43,7 @@ Each time AI let me attempt more, the bottleneck moved.
 
 - Copying answers, then keeping context
 - Then coordinating specialists, then controlling the system
-- Now: judging the output
+- Now: the checks that need a human
 - Small changes and review stayed the same
 
 </details>
@@ -571,7 +571,7 @@ Adoption is growing. The big question is how far it is practicable.
 
 ### Investigations
 
-Already work really well.
+Already work really well. A build pipeline kept failing with no useful error: the AI dug through the logs and found a cache entry pointing at a file that was already deleted. A second, unrelated failure surfaced on the way; it kept the two apart and wrote the report.
 
 ### Changes
 
@@ -586,6 +586,7 @@ At home I own the domain and a second model family reviews. At work AI reviews e
 
 **Investigations: shine at work**
 
+- Example: broken build cache, then an unrelated second failure; the report was written by Claude
 - Changes: can't judge generated code, so a colleague does; unfair
 - Home: other model family reviews
 - Work: AI reviews exist, no policy lets them replace a human
@@ -601,7 +602,9 @@ It grows like a human team: boards, reviews, owners of shared code, a message bu
 - Written rules where the agents read them; every incident becomes a rule
 - Independent review, a second model family on complex and security code
 
-> The real bottleneck: my judgement.
+> The bottleneck: whatever needs a human to test, verify or give an opinion.
+
+Many things run in parallel, so that easily turns into overload.
 
 Caveat: building got so cheap that I forget to look for existing tools first. And when I do find one (Flame, the DK2 renderer, saved real work), forking is so cheap that I don't wait for upstream.
 
@@ -612,7 +615,7 @@ Caveat: building got so cheap that I forget to look for existing tools first. An
 
 - Small changes, less is more, review everything
 - Grew into a human team: boards, review, owners, bus
-- Each step moved the bottleneck; now it is judging the output
+- Each step moved the bottleneck; now it is what needs a human to test, verify or decide
 - Caveat: build so cheap I skip the search, fork instead of waiting
 - Lanes, agent-bus: deliberate builds
 
