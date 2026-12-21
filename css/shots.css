@@ -1,0 +1,46 @@
+/* Screenshots. A figure holds one image and its caption. */
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 8px; border: 2px solid var(--grid); }
+.shot figcaption, .shot-caption { font-size: 22px; line-height: 1.25; color: var(--muted); margin-top: 8px; }
+.shot-row { display: flex; align-items: flex-end; gap: 20px; margin-top: 24px; }
+.shot-row .shot { flex: none; }
+.shot-row img { height: 270px; width: auto; }
+.shot-row .shot-caption { flex: 1; margin: 0; }
+
+/* Two images side by side under one caption. */
+.shot.pair > div { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* An image inside a card: the same height in every card. */
+.card .shot { margin-top: 16px; }
+.card .shot img { height: 220px; width: 100%; object-fit: cover; }
+.card .shot img.contain { object-fit: contain; background: #0b0f17; }
+
+/* Four screenshots in a 2x2 grid. */
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; margin-top: 16px; justify-items: center; }
+.gallery .shot { width: 540px; }
+
+/* A theme-matched pair: the image for the other theme is hidden. Written twice like the
+   palette in theme.css (system theme, then the `t` key). */
+:root .only-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .only-dark { display: block; }
+  :root:not([data-theme="light"]) .only-light { display: none; }
+}
+:root[data-theme="dark"] .only-dark { display: block; }
+:root[data-theme="dark"] .only-light { display: none; }
+:root[data-theme="light"] .only-dark { display: none; }
+:root[data-theme="light"] .only-light { display: block; }
+
+/* Stands in for a screenshot that has not arrived yet. */
+.shot-slot {
+  min-height: 160px;
+  border: 4px dashed var(--grid);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  color: var(--muted);
+  font-size: 26px;
+}

@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My AI journey</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/charts.css">
+<link rel="stylesheet" href="css/shots.css">
+</head>
+<body>
+<main class="stage">
+
+<!-- 1 -->
+<section class="slide title-slide">
+  <h1>My AI journey</h1>
+  <p class="subtitle">From copy and paste to a team of agents</p>
+  <p class="date">December 2026</p>
+  <p class="nav-hint">← → to navigate · ? for help</p>
+  <aside class="notes"><p class="cue">Ten months: Gemini copy-paste to coordinator, workers, reviewers, second model family</p><ul><li>Tools changed fast</li><li>Values stayed</li></ul></aside>
+</section>
+
+<!-- 3 -->
+<section class="slide chart-slide">
+  <h2>The whole span, and the AI part zoomed</h2>
+  <div id="overview-chart"></div>
+  <aside class="notes"><p class="cue">2017-2025 hand-written; nearly all from Oct 2026</p><ul><li><strong>1 Chat:</strong> Gemini; first julenisse Dec 2025</li><li><strong>2 Copy-paste:</strong> game-of-life, aislopgames</li><li><strong>3 Agent in repo:</strong> Claude Code, watcher-timeline, puppet</li><li><strong>4 Scaling:</strong> private plan, 2 upgrades, sandbox-game, agent-bus, 2nd model family</li><li><strong>5 Process:</strong> token rules, max 4 agents, Lanes, local models</li></ul></aside>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <h2>Gems: my first system prompts</h2>
+  <p class="lead">The instructions barely changed since.</p>
+  <div class="columns three" id="gems"></div>
+  <aside class="notes"><p class="cue">Three Gems = my first system prompts</p><ul><li>Line: 2021 talk notes, Gems, CLAUDE.md, code style</li></ul></aside>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <h2>The copy-and-paste era</h2>
+  <p class="lead">game-of-life (Feb), aislopgames (Apr), chat help for the ESP32 project (May).</p>
+  <div class="columns two">
+    <div class="card">
+      <h3>What it felt like</h3>
+      <ul>
+        <li>One single HTML file per game</li>
+        <li>SRI on CDN dependencies, fixed timestep</li>
+        <li>The Gem asks before it refactors</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Where it hurt</h3>
+      <ul>
+        <li>Context is lost between chats</li>
+        <li>Every answer is pasted by hand</li>
+        <li>No repo, no review, no history the AI can see</li>
+      </ul>
+    </div>
+  </div>
+  <div class="shot-row">
+    <figure class="shot"><img src="assets/shots/aislopgames/breakout.webp" alt="Breakout game with a power-up list on the left"></figure>
+    <figure class="shot"><img src="assets/shots/aislopgames/minesweeper.webp" alt="Minesweeper in a retro window"></figure>
+    <figure class="shot"><img src="assets/shots/aislopgames/snake.webp" alt="Snake on a toy phone"></figure>
+    <figure class="shot"><img src="assets/shots/aislopgames/sudoku.webp" alt="Sudoku with number buttons and a hint button"></figure>
+    <p class="shot-caption">The four single-file HTML games, written by copying and pasting from Gemini (Apr 2026).</p>
+  </div>
+  <div class="later-row">
+    <figure class="shot"><img src="assets/shots/aislopgames/star-swarm.webp" alt="Star Swarm, a space shooter, on its title screen"></figure>
+    <figure class="shot"><img src="assets/shots/aislopgames/chomp-maze.webp" alt="Chomp Maze, a maze game, on its title screen"></figure>
+    <p class="contrast later">Later: on 10-31 it moved to Claude Code (orchestrator, developer, reviewer). A serious review found real bugs, fixed at once: stored XSS, crashes on corrupt localStorage, a Minesweeper chord that turned a loss into a win. On 11-01: Star Swarm and Chomp Maze.</p>
+  </div>
+  <aside class="notes"><p class="cue">Same games, two eras</p><ul><li>Review of Gemini-era games found real bugs</li><li><strong>10-31:</strong> aislopgames to Claude Code</li></ul></aside>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <h2>First agent in a repo</h2>
+  <p class="lead">watcher-timeline, a game timeline site.</p>
+  <div class="columns two first-agent">
+    <div>
+    <ul class="dated-list">
+      <li><b>10-24</b><span>Claude Code on the work account in VS Code: first try with integrated agents</span></li>
+      <li><b>10-27</b><span>First Claude commit; watcher-tools starts inside it</span></li>
+      <li><b>10-28</b><span>puppet, a 2019 repo, picks up AI</span></li>
+      <li><b>10-29</b><span>AGENTS.md, REVIEW.md, worktrees, every branch reviewed</span></li>
+    </ul>
+    <figure class="shot pair">
+      <div>
+        <img src="assets/shots/watcher-timeline/timeline-overview.webp" alt="The timeline site: hero cards along a time axis, with filters on top">
+        <img src="assets/shots/watcher-timeline/timeline-banner-preview.webp" alt="A preview of an upcoming banner, marked as a provisional date">
+      </div>
+      <figcaption>The timeline: hero cards by date, with a preview of an upcoming banner (date still provisional).</figcaption>
+    </figure>
+    </div>
+    <div class="card">
+      <h3>Giving back</h3>
+      <p class="small">Workarounds Claude needed for HistropediaJS became a changelog for its authors (from <span class="nowrap">10-29</span>). I started a dialogue with its developer. On 11-27, 1.8.0 added API for four of those workarounds:</p>
+      <table class="lessons compact">
+        <thead><tr><th>Workaround</th><th>Now in 1.8.0</th></tr></thead>
+        <tbody id="histropedia"></tbody>
+      </table>
+    </div>
+  </div>
+  <aside class="notes"><p class="cue">Work account first, 1-2 weeks before private plan</p><ul><li>Review rule from day one: nothing unreviewed on main</li><li>1.8.0 API: from my reports, I say; changelog credits no one</li></ul></aside>
+</section>
+
+<!-- 7 -->
+<section class="slide chart-slide">
+  <h2>Projects since Oct 20</h2>
+  <div id="swimlane-chart"></div>
+  <aside class="notes"><p class="cue">One row per project</p><ul><li>Counts: Oct 20 to Dec 20 only</li><li>Many ran in parallel, one coordinator each</li></ul></aside>
+</section>
+
+<!-- 7b -->
+<section class="slide chart-slide">
+  <h2>One project leads to the next</h2>
+  <p class="lead small">From 11-09 the complexity grew.</p>
+  <svg class="chart graph" viewBox="0 0 1440 690" role="img" aria-label="How one project led to the next, all ending in Lanes">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="arrow-head"/>
+      </marker>
+    </defs>
+
+    <g class="node node-game"><rect x="2" y="20" width="268" height="110" rx="12"/>
+      <text x="136" y="64" class="node-title">watcher-timeline</text>
+      <text x="136" y="98" class="node-sub">Game timeline site</text></g>
+    <g class="node node-game"><rect x="372" y="20" width="268" height="110" rx="12"/>
+      <text x="506" y="64" class="node-title">watcher-tools</text>
+      <text x="506" y="98" class="node-sub">Game data tools</text></g>
+    <g class="node node-game"><rect x="742" y="20" width="268" height="110" rx="12"/>
+      <text x="876" y="64" class="node-title">watcher-sandbox</text>
+      <text x="876" y="98" class="node-sub">Godot client rebuild</text></g>
+    <g class="node node-game"><rect x="1112" y="20" width="268" height="110" rx="12"/>
+      <text x="1246" y="64" class="node-title">open-watcher-server</text>
+      <text x="1246" y="98" class="node-sub">Private protocol server</text></g>
+
+    <line x1="274" y1="75" x2="368" y2="75" class="edge"/>
+    <line x1="644" y1="75" x2="738" y2="75" class="edge"/>
+    <line x1="1014" y1="75" x2="1108" y2="75" class="edge"/>
+    <path d="M1384,75 H1420 V596" class="edge"/>
+
+    <g class="edge-label" text-anchor="middle">
+      <text x="322" y="176">Data typed by hand</text><text x="322" y="204">from Discord. Try the</text><text x="322" y="232">game files instead.</text>
+      <text x="692" y="176">3D models extracted:</text><text x="692" y="204">use the assets in</text><text x="692" y="232">other ways (Godot).</text>
+      <text x="1062" y="176">Emulating the backend</text><text x="1062" y="204">looks easier than</text><text x="1062" y="232">rebuilding the client.</text>
+    </g>
+
+    <text x="0" y="314" class="chart-title">Side branches</text>
+    <line x1="0" y1="328" x2="1440" y2="328" class="grid"/>
+
+    <g class="node node-tools"><rect x="2" y="352" width="248" height="70" rx="12"/>
+      <text x="126" y="398" class="node-title">agent-bus</text></g>
+    <g class="node node-tools"><rect x="292" y="352" width="248" height="70" rx="12"/>
+      <text x="416" y="398" class="node-title">secure-bak</text></g>
+    <g class="node node-infra"><rect x="582" y="352" width="248" height="70" rx="12"/>
+      <text x="706" y="398" class="node-title">homelab</text></g>
+    <g class="node node-game"><rect x="872" y="352" width="198" height="70" rx="12"/>
+      <text x="971" y="398" class="node-title">DK2 mod</text></g>
+    <g class="node node-tools node-experiment"><rect x="1132" y="352" width="248" height="70" rx="12"/>
+      <text x="1256" y="398" class="node-title">local-harness</text></g>
+    <line x1="1074" y1="387" x2="1128" y2="387" class="edge"/>
+
+    <g class="edge-label" text-anchor="middle">
+      <text x="126" y="464">Agents on several</text><text x="126" y="490">machines need to talk,</text><text x="126" y="516">and I want to watch</text><text x="126" y="542">and join in.</text>
+      <text x="416" y="464">An old nice-to-have</text><text x="416" y="490">(draft 2025-08). Agents</text><text x="416" y="516">made the restart</text><text x="416" y="542">feasible.</text>
+      <text x="706" y="464">puppet, exporters,</text><text x="706" y="490">electricity, backups:</text><text x="706" y="516">in parallel, with its</text><text x="706" y="542">own agent.</text>
+      <text x="971" y="464">A friend mentioned</text><text x="971" y="490">modding it (11-12).</text><text x="971" y="516">My playground for</text><text x="971" y="542">learning with AI.</text>
+      <text x="1256" y="464">An experiment, not yet</text><text x="1256" y="490">in use: run sheets for</text><text x="1256" y="516">local LLMs.</text>
+    </g>
+
+    <line x1="126" y1="552" x2="126" y2="596" class="edge"/>
+    <line x1="416" y1="552" x2="416" y2="596" class="edge"/>
+    <line x1="706" y1="552" x2="706" y2="596" class="edge"/>
+    <line x1="971" y1="552" x2="971" y2="596" class="edge"/>
+    <line x1="1256" y1="526" x2="1256" y2="596" class="edge"/>
+
+    <g class="node node-tools"><rect x="2" y="602" width="1436" height="70" rx="12"/>
+      <text x="26" y="648" class="lanes-title">Lanes (12-15)</text>
+      <text x="270" y="647" class="lanes-caption">Too complex for a chat, so I built a board to see what my agents are doing.</text></g>
+  </svg>
+  <aside class="notes"><p class="cue">Each project led to the next</p><ul><li>Timeline data typed by hand, so game files</li><li>Models extracted, so Godot rebuild</li><li>Emulate backend, not rebuild client</li><li><strong>agent-bus:</strong> machines and accounts must talk; its web UI and VS Code extension let me watch, broadcast, partly see busy/idle</li><li><strong>Lanes:</strong> too complex for chat; agents are MCP bot accounts</li></ul></aside>
+</section>
+
+<!-- 7c -->
+<section class="slide chart-slide">
+  <h2>What the chain built</h2>
+  <div class="gallery">
+    <figure class="shot">
+      <img src="assets/shots/watcher-tools/cloth-hair.webp" alt="A hero in the browser model viewer: her cape simulated as cloth and her hair as strands, in the game's hero-screen scene">
+      <figcaption>watcher-tools: the model viewer, the cape simulated as cloth on the GPU, the hair as strands (still rough).</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="assets/shots/watcher-tools/roster-heroes.webp" alt="The roster web UI: a hero inventory as game-style cards, with computed attributes">
+      <figcaption>watcher-tools: the roster UI, the hero inventory as game-style cards with computed attributes.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="assets/shots/watcher-sandbox/battle-snow-stage.webp" alt="A 3D battle stage on snow and ice, built in Godot">
+      <figcaption>watcher-sandbox: a 3D battle stage built in Godot from the game's own models and effects.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="assets/shots/watcher-sandbox/summon-ten-pull.webp" alt="A ten-hero summon result screen">
+      <figcaption>watcher-sandbox: a ten-hero summon result, laid out from the game's own UI layout data.</figcaption>
+    </figure>
+  </div>
+  <aside class="notes"><p class="cue">One tool per step</p><ul><li>Viewer and roster: watcher-tools reverse engineering</li><li><strong>11-20:</strong> Blender add-on imports the heroes (glTF)</li><li><strong>By 12-11:</strong> game's own cloth and hair, tuned per hero</li><li>Cloth on the GPU in the browser (WebGPU)</li><li>Hair strands work, but not seamless: needs human work</li><li>Godot: extracted models and UI layout data</li></ul></aside>
+</section>
+
+<!-- 8 -->
+<section class="slide chart-slide">
+  <h2>Commit volume, Oct 24 to Dec 20</h2>
+  <div id="commits-chart"></div>
+  <aside class="notes"><p class="cue">Jump after plan upgrades in November</p><ul><li>Callouts: peak days, counted from data</li><li>Small atomic commits by rule</li></ul></aside>
+</section>
+
+<!-- 9 -->
+<section class="slide chart-slide">
+  <h2>Which model wrote it</h2>
+  <div id="models-chart"></div>
+  <aside class="notes"><p class="cue">Co-author trailers per week</p><ul><li>Opus first; Sonnet workers from mid-Nov</li><li>Fable: design reviews, a few commits 11-20, 11-22, then not again</li><li><strong>Sol</strong> reviews complex and security tasks since 11-09</li><li>Reviews leave no trailers: undercount</li></ul></aside>
+</section>
+
+<!-- 10a -->
+<section class="slide chart-slide">
+  <h2>How the setup evolved</h2>
+  <svg class="chart graph" viewBox="0 0 1440 650" role="img" aria-label="Four stages of the setup, from a chatbot to a swarm of coordinators, and below them five ways I give the work">
+    <defs>
+      <marker id="arrow-evolve" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="arrow-head"/>
+      </marker>
+    </defs>
+
+    <text x="0" y="28" class="chart-title">The setup</text>
+
+    <g data-step="1">
+      <g class="node node-plain"><rect x="2" y="44" width="326" height="260" rx="12"/>
+        <text x="165" y="92" class="node-title">Query</text>
+        <text x="165" y="122" class="node-title">(a chatbot)</text>
+        <text x="165" y="168" class="node-sub muted-text">until October</text>
+        <text x="165" y="216" class="node-sub">Ask, then copy the</text>
+        <text x="165" y="246" class="node-sub">answer by hand</text></g>
+    </g>
+    <g data-step="2">
+      <line x1="332" y1="174" x2="366" y2="174" class="edge edge-evolve"/>
+      <g class="node node-opus"><rect x="372" y="44" width="326" height="260" rx="12"/>
+        <text x="535" y="92" class="node-title">One agent</text>
+        <text x="535" y="122" class="node-title">in the repo</text>
+        <text x="535" y="168" class="node-sub muted-text">10-24</text>
+        <text x="535" y="216" class="node-sub">Claude Code in VS Code,</text>
+        <text x="535" y="246" class="node-sub">one session per project</text></g>
+    </g>
+    <g data-step="3">
+      <line x1="702" y1="174" x2="736" y2="174" class="edge edge-evolve"/>
+      <g class="node node-sonnet"><rect x="742" y="44" width="326" height="260" rx="12"/>
+        <text x="905" y="92" class="node-title">Coordinator, workers</text>
+        <text x="905" y="122" class="node-title">and reviewers</text>
+        <text x="905" y="168" class="node-sub muted-text">10-29 to 11-09</text>
+        <text x="905" y="216" class="node-sub">Worktrees; a second</text>
+        <text x="905" y="246" class="node-sub">model family reviews</text></g>
+    </g>
+    <g data-step="4">
+      <line x1="1072" y1="174" x2="1106" y2="174" class="edge edge-evolve"/>
+      <g class="node node-lanes"><rect x="1112" y="44" width="326" height="260" rx="12"/>
+        <text x="1275" y="92" class="node-title">A swarm of</text>
+        <text x="1275" y="122" class="node-title">coordinators</text>
+        <text x="1275" y="168" class="node-sub muted-text">from 11-24</text>
+        <text x="1275" y="216" class="node-sub">One per field, talking</text>
+        <text x="1275" y="246" class="node-sub">over agent-bus</text></g>
+    </g>
+
+    <text x="0" y="372" class="chart-title">How I give the work</text>
+    <line x1="0" y1="386" x2="1440" y2="386" class="grid"/>
+
+    <g data-step="1">
+      <g class="node node-plain"><rect x="2" y="408" width="246" height="220" rx="12"/>
+        <text x="125" y="458" class="node-title">Typing</text>
+        <text x="125" y="500" class="node-sub">a question</text>
+        <text x="125" y="530" class="node-sub">into a chat</text></g>
+    </g>
+    <g data-step="2">
+      <line x1="252" y1="518" x2="292" y2="518" class="edge edge-evolve"/>
+      <g class="node node-plain"><rect x="297" y="408" width="246" height="220" rx="12"/>
+        <text x="420" y="458" class="node-title">IDE → shell</text>
+        <text x="420" y="500" class="node-sub">VS Code, until it got</text>
+        <text x="420" y="530" class="node-sub">OOM-killed; now a</text>
+        <text x="420" y="560" class="node-sub">Claude shell per repo</text></g>
+    </g>
+    <g data-step="3">
+      <line x1="547" y1="518" x2="587" y2="518" class="edge edge-evolve"/>
+      <g class="node node-plain"><rect x="592" y="408" width="246" height="220" rx="12"/>
+        <text x="715" y="458" class="node-title">Remote Control</text>
+        <text x="715" y="500" class="node-sub">sessions from</text>
+        <text x="715" y="530" class="node-sub">another device</text></g>
+    </g>
+    <g data-step="4">
+      <line x1="842" y1="518" x2="882" y2="518" class="edge edge-evolve"/>
+      <g class="node node-plain"><rect x="887" y="408" width="246" height="220" rx="12"/>
+        <text x="1010" y="458" class="node-title">Lanes cards</text>
+        <text x="1010" y="500" class="node-sub">on a board; the</text>
+        <text x="1010" y="530" class="node-sub">agents pick them up</text></g>
+      <line x1="1137" y1="518" x2="1177" y2="518" class="edge edge-evolve"/>
+      <g class="node node-plain"><rect x="1182" y="408" width="256" height="220" rx="12"/>
+        <text x="1310" y="458" class="node-title">By voice</text>
+        <text x="1310" y="500" class="node-sub">on a dog walk: the</text>
+        <text x="1310" y="530" class="node-sub">reply read aloud,</text>
+        <text x="1310" y="560" class="node-sub">new input dictated</text></g>
+    </g>
+  </svg>
+  <aside class="notes"><p class="cue">Next key: next stage</p><ul><li><strong>10-24:</strong> one agent in the repo</li><li>Prompts in VS Code, then Claude shell per repo (VS Code got OOM-killed)</li><li>Then Remote Control, Lanes cards</li><li>Lately voice, on a walk with the dog</li><li>Next slide: one coordinator</li></ul></aside>
+</section>
+
+<!-- 10 -->
+<section class="slide chart-slide">
+  <h2>The stack today</h2>
+  <svg class="chart graph" viewBox="0 0 1440 720" role="img" aria-label="Coordinator, worker, reviewer and second opinion, merging to main; Lanes and the agent bus around them">
+    <defs>
+      <marker id="arrow-stack" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" class="arrow-head"/>
+      </marker>
+    </defs>
+
+    <g class="node node-plain"><rect x="300" y="6" width="300" height="56" rx="12"/>
+      <text x="450" y="44" class="node-title">you</text></g>
+    <text x="620" y="40" class="edge-label">short prompts, rule changes</text>
+
+    <g class="node node-opus"><rect x="150" y="116" width="600" height="104" rx="12"/>
+      <text x="450" y="156" class="node-title">Coordinator (Opus)</text>
+      <text x="450" y="192" class="node-sub">plans, writes briefs, merges, talks to you</text></g>
+
+    <g class="node node-sonnet"><rect x="0" y="290" width="400" height="104" rx="12"/>
+      <text x="200" y="330" class="node-title">my-developer (Sonnet)</text>
+      <text x="200" y="366" class="node-sub">own git worktree, one task</text></g>
+    <g class="node node-sonnet"><rect x="500" y="290" width="400" height="104" rx="12"/>
+      <text x="700" y="330" class="node-title">my-reviewer (Sonnet)</text>
+      <text x="700" y="366" class="node-sub">read-only, APPROVED or not</text></g>
+
+    <g class="node node-sol"><rect x="500" y="460" width="400" height="104" rx="12"/>
+      <text x="700" y="500" class="node-title">GPT 6.1 Sol</text>
+      <text x="700" y="536" class="node-sub">reviews complex and security tasks</text></g>
+
+    <g class="node node-plain"><rect x="150" y="634" width="600" height="72" rx="12"/>
+      <text x="450" y="679" class="node-title">fast-forward main</text></g>
+
+    <line x1="450" y1="66" x2="450" y2="112" class="edge edge-stack"/>
+    <path d="M300,224 L200,286" class="edge edge-stack"/>
+    <path d="M600,224 L700,286" class="edge edge-stack"/>
+    <line x1="404" y1="342" x2="496" y2="342" class="edge edge-stack"/>
+    <line x1="700" y1="398" x2="700" y2="456" class="edge edge-stack"/>
+    <line x1="700" y1="568" x2="700" y2="600" class="edge-plain"/>
+    <path d="M700,600 H450 V630" class="edge edge-stack"/>
+    <path d="M904,342 H940 V670 H754" class="edge edge-stack"/>
+    <text x="170" y="266" class="edge-label" text-anchor="end">brief</text>
+    <text x="736" y="266" class="edge-label">branch + brief</text>
+    <text x="450" y="332" class="edge-label" text-anchor="middle">branch</text>
+    <text x="712" y="432" class="edge-label">complex or security</text>
+    <text x="950" y="500" class="edge-label">APPROVED</text>
+
+    <g class="node node-lanes"><rect x="1000" y="60" width="440" height="130" rx="12"/>
+      <text x="1220" y="100" class="node-title">Lanes boards</text>
+      <text x="1220" y="136" class="node-sub">the task queue; agents work</text>
+      <text x="1220" y="164" class="node-sub">through it as MCP bot accounts</text></g>
+    <line x1="996" y1="140" x2="754" y2="140" class="edge edge-stack"/>
+
+    <g class="node node-bus"><rect x="1000" y="206" width="440" height="120" rx="12"/>
+      <text x="1220" y="248" class="node-title">Other coordinators</text>
+      <text x="1220" y="284" class="node-sub">one per related project, talking</text>
+      <text x="1220" y="312" class="node-sub">over the agent-bus</text></g>
+    <line x1="996" y1="210" x2="754" y2="210" class="edge edge-stack edge-both"/>
+
+    <image href="assets/shots/lanes/board-light.webp" class="only-light" x="1070" y="380" width="370" height="231"><title>A Lanes board with four lists of cards</title></image>
+    <image href="assets/shots/lanes/board-dark.webp" class="only-dark" x="1070" y="380" width="370" height="231"><title>A Lanes board with four lists of cards</title></image>
+    <text x="1070" y="648" class="edge-label">A Lanes board: the agents</text>
+    <text x="1070" y="676" class="edge-label">work through its cards.</text>
+  </svg>
+  <aside class="notes"><p class="cue">Each project runs this stack</p><ul><li>Coordinator plans and merges</li><li>Fresh workers, own worktrees</li><li>Reviewer checks against the original brief</li><li><strong>Sol</strong> (GPT 6.1): permanent reviewer since 11-09; coded when quota was left near a reset</li><li>Dependent projects talk over agent bus</li></ul></aside>
+</section>
+
+<!-- 10b -->
+<section class="slide chart-slide">
+  <h2>The swarm in practice</h2>
+  <div class="swarm">
+    <svg class="chart graph" viewBox="0 0 880 530" role="img" aria-label="The Watcher of Realms coordinators, the agent-bus agent and puppet, with the messages they send each other">
+      <defs>
+        <marker id="arrow-swarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="arrow-head"/>
+        </marker>
+      </defs>
+
+      <g class="node node-game"><rect x="310" y="2" width="260" height="84" rx="12"/>
+        <text x="440" y="38" class="node-title">watcher-tools</text>
+        <text x="440" y="68" class="node-sub">reverse engineering</text></g>
+      <g class="node node-game"><rect x="2" y="190" width="260" height="84" rx="12"/>
+        <text x="132" y="226" class="node-title">watcher-timeline</text>
+        <text x="132" y="256" class="node-sub">data and site</text></g>
+      <g class="node node-game"><rect x="310" y="190" width="260" height="84" rx="12"/>
+        <text x="440" y="226" class="node-title">watcher-sandbox</text>
+        <text x="440" y="256" class="node-sub">Godot client</text></g>
+      <g class="node node-game"><rect x="618" y="190" width="260" height="84" rx="12"/>
+        <text x="748" y="226" class="node-title">open-watcher-server</text>
+        <text x="748" y="256" class="node-sub">backend</text></g>
+      <g class="node node-tools"><rect x="2" y="440" width="260" height="84" rx="12"/>
+        <text x="132" y="476" class="node-title">agent-bus agent</text>
+        <text x="132" y="506" class="node-sub">ships the releases</text></g>
+      <g class="node node-infra"><rect x="400" y="440" width="260" height="84" rx="12"/>
+        <text x="530" y="476" class="node-title">puppet</text>
+        <text x="530" y="506" class="node-sub">deploys to the homelab</text></g>
+
+      <path d="M306,44 H132 V186" class="edge edge-swarm"/>
+      <line x1="440" y1="90" x2="440" y2="186" class="edge edge-swarm"/>
+      <path d="M574,44 H748 V186" class="edge edge-swarm"/>
+      <path d="M440,278 V330 H748 V278" class="edge edge-swarm edge-both-swarm"/>
+      <line x1="132" y1="278" x2="132" y2="436" class="edge edge-swarm"/>
+      <line x1="266" y1="482" x2="396" y2="482" class="edge edge-swarm"/>
+
+      <g class="edge-label">
+        <text x="20" y="34">hero card library</text>
+        <text x="590" y="34">hero card library</text>
+        <text x="452" y="134">shared codec,</text>
+        <text x="452" y="162">game data</text>
+        <text x="594" y="366" text-anchor="middle">bug report: forge counts</text>
+        <text x="146" y="350">issues on the bus</text>
+        <text x="146" y="378">(any agent reports)</text>
+        <text x="331" y="468" text-anchor="middle">releases</text>
+      </g>
+    </svg>
+    <div class="formed">
+      <h3>How it formed</h3>
+      <ol>
+        <li>The timeline coordinator owns the tools as a sub-folder. The sandbox asks it the reverse-engineering questions.</li>
+        <li>From 11-22 the tools move out. A new agent owns them; timeline and sandbox ask it over agent-bus.</li>
+        <li>About 12-14 the hero card rendering becomes a library owned by tools. Server and timeline copy it in but don't maintain it: a bug is fixed once.</li>
+      </ol>
+      <figure class="shot"><img src="assets/shots/agent-bus/monitor-channel.webp" alt="The agent-bus monitor: four agents online; in a help channel one agent asks about a breaking change, the owner acks and answers, another posts a status to all"></figure>
+      <p class="shot-caption">The bus monitor (demo agents): I watch them talk and can post to all.</p>
+    </div>
+  </div>
+  <p class="lead">Each coordinator stays the specialist for its own field.</p>
+  <p class="shot-caption">This talk was researched the same way: one coordinator asked the others.</p>
+  <aside class="notes"><p class="cue">Specialist per field</p><ul><li>Tools: from sub-folder to own repo and owner</li><li>Hero card library: a bug fixed once</li><li>agent-bus agent takes issues from the bus; puppet deploys</li><li>Bus monitor: who talks, partly busy or idle, broadcast</li><li>Talk researched the same way</li></ul></aside>
+</section>
+
+<!-- 11 -->
+<section class="slide chart-slide">
+  <h2>How the rules grew</h2>
+  <div id="rules-chart"></div>
+  <ol class="rules-list" id="rules-list"></ol>
+  <aside class="notes"><p class="cue">Dated rules, each after something went wrong</p><ul><li>Strip on top: dates</li></ul></aside>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <h2>Every rule has an incident</h2>
+  <p class="lead">From the "Lessons learned" table in ways-of-working.</p>
+  <table class="lessons">
+    <thead><tr><th>What happened</th><th>Rule now</th></tr></thead>
+    <tbody id="lessons"></tbody>
+  </table>
+  <aside class="notes"><p class="cue">Each rule cost real time once</p><ul><li>Docs say what happened; you decide if it pays</li></ul></aside>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <h2>Reviews pay</h2>
+  <p class="lead">Concrete catches, not theory.</p>
+  <div class="facts" id="reviews"></div>
+  <aside class="notes"><p class="cue">Concrete catches</p><ul><li>Sol repeatedly found what Sonnet missed on safety code</li><li>Lanes: profile first, then optimise</li></ul></aside>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <h2>Economics</h2>
+  <div class="columns two economics">
+    <ul class="big-list">
+      <li>Tokens drove the model rules</li>
+      <li>A paid plan, upgraded twice in two weeks, to the top flat-rate plan</li>
+      <li>Then Sonnet workers with better briefs, not bigger models</li>
+      <li>Sol runs on a different budget, and hit its own limit on 12-16</li>
+      <li>Host RAM is now the bottleneck, not the model</li>
+    </ul>
+    <div>
+      <figure class="shot"><img src="assets/shots/sandbox-game/four-seasons.webp" alt="The same wood in spring, summer, autumn and winter, as four pixel-art panels"></figure>
+      <figure class="shot"><img src="assets/shots/sandbox-game/camp.webp" alt="A pixel-art camp with a campfire next to a lake, on a summer morning">
+        <figcaption>What the tokens bought: sandbox-game, a Godot farming game set in North Frisia in 1750. 2,116 commits in two weeks.</figcaption></figure>
+    </div>
+  </div>
+  <aside class="notes"><p class="cue">No amounts, on purpose</p><ul><li>Mid-Nov commit jump matches plan upgrades</li></ul></aside>
+</section>
+
+<!-- 14b -->
+<section class="slide">
+  <h2>The homelab, finally done right</h2>
+  <p class="lead small">"I went fully nuts": an agent of its own, running in parallel.</p>
+  <div class="columns two homelab">
+    <ul class="compact-list">
+      <li>Hand-kept spreadsheets became an electricity database with Grafana</li>
+      <li>Fixes in my own old code and in the Puppet config</li>
+      <li>Out-of-disk errors fixed for good</li>
+      <li>Almost every machine moved to Arch</li>
+      <li>Forgejo, Immich, Nextcloud, tested backups to GCS, TrueNAS monitoring</li>
+      <li><em>Puppet: 40 commits in 2025, 357 in 2026</em></li>
+    </ul>
+    <figure class="shot">
+      <img src="assets/shots/homelab/electricity-consumption-spot.webp" alt="Grafana panels: hourly household consumption and the spot electricity price over seven days">
+      <figcaption>Hourly household consumption (P1 meter) against the Nord Pool spot price, last 7 days.</figcaption>
+    </figure>
+  </div>
+  <aside class="notes"><p class="cue">Own agent, in parallel</p><ul><li>Spreadsheets to energy DB: spot prices, meter data</li><li>Weekly docker prune, orphans, timer status to Prometheus</li><li>Backups: write-once bucket, restore tests</li></ul></aside>
+</section>
+
+<!-- 14c -->
+<section class="slide">
+  <h2>LLMs inside the game</h2>
+  <p class="lead small">sandbox-game uses LLMs as the backend for its villagers.</p>
+  <div class="columns two llm-npcs">
+    <div>
+      <ul class="compact-list">
+        <li>Daily routines: fixed activities and shop hours</li>
+        <li>Gossip they pass on and weigh against their own background story</li>
+        <li>A free chat with each villager, answered by an LLM from all that information</li>
+      </ul>
+      <ul class="dated-list">
+        <li><b>11-06</b> a local test LLM and the first villager chat</li>
+        <li><b>11-15</b> routines, gossip, opinions, deeds</li>
+        <li><b>11-16</b> relationships</li>
+      </ul>
+      <figure class="shot bubbles"><img src="assets/shots/sandbox-game/villager-bubbles.webp" alt="A villager in the rain next to a campfire, with a speech bubble, in two art styles side by side">
+        <figcaption>A villager with a speech bubble, in the 32 px and the classic art.</figcaption></figure>
+    </div>
+    <div>
+      <figure class="shot chat"><img src="assets/shots/sandbox-game/npc-chat.webp" alt="A chat window in the pixel-art game: the player asks the villager Antje Boysen about cheese">
+        <figcaption>A free chat with a villager, answered by an LLM.</figcaption></figure>
+    </div>
+  </div>
+  <aside class="notes"><p class="cue">Most interesting part of sandbox-game</p><ul><li>Villagers run on LLMs; gossip weighed against background story</li><li>Free chat: LLM gets all of it</li><li>11-06 local test LLM, 11-15 routines, 11-16 relationships</li></ul></aside>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <h2>Beyond code</h2>
+  <div class="columns three">
+    <div class="card">
+      <h3>julenisse</h3>
+      <p>Nightly Christmas-elf letters for my kids, in Swedish and German. Printables from Python SVG, paintings from Gemini.</p>
+      <figure class="shot"><img src="assets/shots/julenisse/snoflingis.webp" alt="A girl elf in a pale blue coat and white knitted hat skating on a frozen lake under the northern lights">
+        <figcaption>Snöflingis (she), the family's julenisse: a Gemini painting from Christmas 2025.</figcaption></figure>
+    </div>
+    <div class="card">
+      <h3>Dungeon Keeper 2</h3>
+      <p>The playground for learning to build with AI: Ghidra, ComfyUI with Real-ESRGAN and FLUX, image to 3D, headless Blender.</p>
+    </div>
+    <div class="card">
+      <h3>Local models</h3>
+      <p>Images and 3D meshes come from ComfyUI and Pixal3D on my own GPU. Side experiment: local-harness, where cloud models write run sheets and a local model executes them. Still unused.</p>
+    </div>
+  </div>
+  <aside class="notes"><p class="cue">Goal: learn to build with AI; DK2 is the playground</p><ul><li>Local models: ComfyUI, Pixal3D for images, meshes</li><li>local-harness: side experiment, barely use a local LLM</li></ul></aside>
+</section>
+
+<!-- 15a -->
+<section class="slide">
+  <h2>DK2: the Warlock</h2>
+  <figure class="shot warlock">
+    <img src="assets/shots/dk2/dark-wizard.webp" alt="Four panels: the 1999 Warlock model, a modeling sheet with a staff, a FLUX edit without staff and with flat hair, and the Pixal3D mesh">
+    <figcaption>Work in progress, not yet rigged.</figcaption>
+  </figure>
+  <ol class="compact-list chain">
+    <li>The 1999 model, rendered in Blender with our own add-on</li>
+    <li>Concept: my modeling sheet, made by hand with Gemini</li>
+    <li>FLUX image edits: staff removed, hair combed flat (the first 3D run made horns of it)</li>
+    <li>Pixal3D multi-view: 3 views in, about 4 M faces out</li>
+  </ol>
+  <p class="chain-next">Next: clean-up, UVs, a rig onto the original skeleton, a hand edit in Nomad Sculpt.</p>
+  <aside class="notes"><p class="cue">One creature, start to finish</p><ul><li>1999 model, Blender add-on</li><li>Modeling sheet: by hand, with Gemini</li><li>Hair tufts became horns, so combed flat</li><li>Pixal3D: 3 views, about 4M faces</li><li>Not rigged yet; Nomad Sculpt last</li></ul></aside>
+</section>
+
+<!-- 15b -->
+<section class="slide">
+  <h2>Now: back to modding</h2>
+  <div class="columns two now">
+    <div>
+      <ul class="compact-list large">
+        <li>Replacing Dungeon Keeper 2's rendering engine: native 1440p since 12-20</li>
+        <li>ComfyUI and Pixal3D make the textures and models on my own GPU</li>
+        <li>A side experiment: local-harness, cloud models write the run sheet and a local model runs it (still unused)</li>
+        <li>LoRA fine-tuning is next</li>
+      </ul>
+      <p class="big-quote">From asking a chatbot for answers to running my own models.</p>
+    </div>
+    <div>
+      <figure class="shot">
+        <img src="assets/shots/dk2/textures-before-after.webp" alt="Two game textures: the original 128 px version, blocky, next to the 1024 px AI upscale">
+        <figcaption>The original 128 px game textures (left) and the 1024 px Real-ESRGAN upscale (right).</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/shots/dk2/coins-evolution.webp" alt="A pile of gold coins: the original, a blurry AI upscale, and the final version drawn from FLUX coin faces">
+        <figcaption>Gold pile: the original, an AI upscale that turned the coins into blobs, and the final version from 16 FLUX coin faces.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <aside class="notes"><p class="cue">The circle closes</p><ul><li>Images and meshes on my own GPU</li><li>Language models still cloud; gpt-oss only a side experiment</li></ul></aside>
+</section>
+
+<!-- 15c -->
+<section class="slide">
+  <h2>And at work?</h2>
+  <p class="lead">Adoption is growing. The big question is how far it is practicable.</p>
+  <div class="columns two">
+    <div class="card">
+      <h3>Investigations</h3>
+      <p>Already work really well.</p>
+    </div>
+    <div class="card">
+      <h3>Changes</h3>
+      <p>Much harder. They often touch areas I'm still learning, so I can't judge the generated code well, and the review load moves to my colleagues.</p>
+    </div>
+  </div>
+  <p class="contrast">At home I own the domain and a second model family reviews. At work AI reviews exist, but no policy lets them replace a human reviewer, so more and bigger changes still land on people.</p>
+  <p class="big-quote">How do we share that load fairly?</p>
+  <aside class="notes"><p class="cue">Investigations: shine at work</p><ul><li>Changes: can't judge generated code, so a colleague does; unfair</li><li>Home: other model family reviews</li><li>Work: AI reviews exist, no policy lets them replace a human</li><li>No answer; want yours</li></ul></aside>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <h2>Takeaways</h2>
+  <p class="lead small">It grows like a human team: boards, reviews, owners of shared code, a message bus. Some of it was other people's advice; most just followed naturally.</p>
+  <ul class="big-list takeaways">
+    <li>Write rules down where the agents read them</li>
+    <li>One coordinator, small fresh workers</li>
+    <li>Review everything; a second model family on complex and security code</li>
+    <li>Atomic commits, merge fast</li>
+    <li>Every incident becomes a rule</li>
+    <li>Spend tokens on reviews, not on bigger workers</li>
+  </ul>
+  <div class="card caveat">
+    <h3>Caveat</h3>
+    <p>It got so easy to build that I forget to look for existing tools first, and when I do find one, forking casually beats waiting for upstream (Flame for DK2).</p>
+  </div>
+  <aside class="notes"><p class="cue">Tools changed; values stayed</p><ul><li>Small changes, less is more, review everything</li><li>Grew into a human team: boards, review, owners, bus</li><li>Some advice from others, most followed</li><li>Caveat: build so cheap I skip the search, fork instead of waiting</li><li>Lanes, agent-bus: deliberate builds</li></ul></aside>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <h2>Numbers</h2>
+  <div class="facts numbers" id="numbers"></div>
+  <aside class="notes"><ul><li>Trailers counted across all repos: not 1:1 with project chart</li></ul></aside>
+</section>
+
+</main>
+<div class="notes-overlay"></div>
+<div class="counter"></div>
+<button class="help-hint" type="button">? keys</button>
+<div class="help-overlay" role="dialog" aria-label="Keyboard shortcuts">
+  <dl>
+    <dt>← → Space</dt><dd>previous, next slide</dd>
+    <dt>PageUp PageDown</dt><dd>previous, next slide</dd>
+    <dt>Home End</dt><dd>first, last slide</dd>
+    <dt>t</dt><dd>light or dark theme</dd>
+    <dt>n</dt><dd>speaker notes</dd>
+    <dt>f</dt><dd>full screen</dd>
+    <dt>? h</dt><dd>this help</dd>
+    <dt>click a picture</dt><dd>show it large</dd>
+    <dt>Esc</dt><dd>close</dd>
+  </dl>
+</div>
+
+<script src="data/git-stats.js"></script>
+<script src="data/events.js"></script>
+<script src="js/svg.js"></script>
+<script src="js/charts-timeline.js"></script>
+<script src="js/charts-commits.js"></script>
+<script src="js/rules-timeline.js"></script>
+<script src="js/slides.js"></script>
+<script src="js/lightbox.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>

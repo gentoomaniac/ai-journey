@@ -1,0 +1,7 @@
+takeout-*.zip
+takeout/
+.venv/
+.claude/worktrees/
+.ssh/
+public/
+.git-publish.tar

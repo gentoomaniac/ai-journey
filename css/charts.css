@@ -1,0 +1,72 @@
+/* Chart fills. Colours come from the theme tokens, so both themes work. */
+.g-early { fill: var(--series-other); }
+.g-game  { fill: var(--series-1); }
+.g-infra { fill: var(--series-2); }
+.g-tools { fill: var(--series-3); }
+.g-home  { fill: var(--series-5); }
+
+.s-1 { fill: var(--series-1); }
+.s-2 { fill: var(--series-2); }
+.s-3 { fill: var(--series-3); }
+.s-4 { fill: var(--series-4); }
+.s-5 { fill: var(--series-5); }
+.s-6 { fill: var(--series-6); }
+.s-7 { fill: var(--series-7); }
+.s-8 { fill: var(--series-8); }
+.s-other { fill: var(--series-other); }
+
+.chart .segment { stroke: var(--bg); stroke-width: 2; }
+.chart .band { fill: var(--ink); }
+.chart .badge { fill: var(--ink); }
+.chart .badge-text { fill: var(--bg); font-weight: 700; font-size: 20px; text-anchor: middle; }
+.chart .zoom-link { fill: var(--surface); }
+.chart .marker { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 6 5; }
+.chart .dot { fill: var(--ink); }
+.chart .chart-title { font-size: 22px; fill: var(--muted); }
+.chart .tick { font-size: 20px; fill: var(--muted); }
+.chart .label { font-size: 22px; }
+.chart .label-strong { font-size: 22px; font-weight: 600; fill: var(--ink); }
+
+.chart .node rect { fill: var(--surface); stroke-width: 4; }
+.chart .node-game rect { stroke: var(--series-1); }
+.chart .node-tools rect { stroke: var(--series-3); }
+.chart .node-infra rect { stroke: var(--series-2); }
+.chart .lanes-title { font-size: 30px; font-weight: 700; fill: var(--ink); }
+.chart .lanes-caption { font-size: 26px; fill: var(--ink-2); }
+.chart .node-title { font-size: 24px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
+.chart .node-sub { font-size: 22px; fill: var(--ink-2); text-anchor: middle; }
+.chart .edge { stroke: var(--muted); stroke-width: 3; marker-end: url(#arrow); fill: none; }
+.chart .arrow-head { fill: var(--muted); }
+.chart .edge-label { font-size: 22px; }
+.chart .node-plain rect { stroke: var(--muted); }
+.chart .node-opus rect { stroke: var(--series-1); }
+.chart .node-sonnet rect { stroke: var(--series-2); }
+.chart .node-sol rect { stroke: var(--series-7); }
+.chart .node-lanes rect, .chart .node-bus rect { stroke: var(--series-3); }
+.chart .edge-stack { marker-end: url(#arrow-stack); }
+.chart .edge-both { marker-start: url(#arrow-stack); }
+.chart .edge-dashed { stroke-dasharray: 8 6; }
+.chart .edge-plain { stroke: var(--muted); stroke-width: 3; fill: none; }
+
+.rules-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  columns: 2;
+  column-gap: 48px;
+}
+.rules-list li {
+  display: grid;
+  grid-template-columns: 46px 92px 1fr;
+  align-items: baseline;
+  font-size: 29px;
+  line-height: 1.25;
+  margin-bottom: 26px;
+  break-inside: avoid;
+}
+.rules-list .number { font-weight: 700; color: var(--accent); }
+.rules-list .date { color: var(--muted); }
+.chart .node-experiment rect { stroke-dasharray: 10 6; }
+.chart .edge-evolve { marker-end: url(#arrow-evolve); }
+.chart .edge-swarm { marker-end: url(#arrow-swarm); }
+.chart .edge-both-swarm { marker-start: url(#arrow-swarm); }
