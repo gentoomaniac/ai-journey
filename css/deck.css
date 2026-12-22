@@ -10,8 +10,10 @@ html, body {
 }
 
 /* The stage is always 1600x900 and scaled to the window by deck.js. */
+/* Fixed, not absolute: a 1600px absolute box widens the page on phones (the layout viewport
+   grows to fit it), which pushed the corner controls off screen. */
 .stage {
-  position: absolute;
+  position: fixed;
   left: 50%;
   top: 50%;
   width: 1600px;
