@@ -167,6 +167,20 @@ table.lessons.large { font-size: 32px; }
   cursor: pointer;
 }
 .help-hint:hover { opacity: 1; }
+.fullscreen-hint {
+  position: fixed;
+  right: 170px;
+  bottom: 8px;
+  padding: 2px 6px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 18px;
+  color: var(--muted);
+  opacity: .6;
+  cursor: pointer;
+}
+.fullscreen-hint:hover { opacity: 1; }
 .help-overlay {
   position: fixed;
   inset: 0;
@@ -236,7 +250,7 @@ body.show-notes .notes-overlay { display: block; }
   .slide, .title-slide { display: block; position: relative; width: 1600px; height: 900px; overflow: hidden; break-after: page; }
   .title-slide { display: flex; }
   .step-hidden { opacity: 1; }
-  .counter, .notes-overlay, .help-hint, .help-overlay, .nav-hint, .lightbox { display: none !important; }
+  .counter, .notes-overlay, .help-hint, .fullscreen-hint, .help-overlay, .nav-hint, .lightbox { display: none !important; }
 }
 
 /* The swarm slide: the network on the left, how it formed on the right. */
@@ -247,4 +261,4 @@ body.show-notes .notes-overlay { display: block; }
 
 /* Keep the counter and help hint clear of the notes panel. */
 body.show-notes .counter { bottom: calc(40% + 10px); }
-body.show-notes .help-hint { bottom: calc(40% + 8px); }
+body.show-notes .help-hint, body.show-notes .fullscreen-hint { bottom: calc(40% + 8px); }

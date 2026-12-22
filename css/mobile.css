@@ -83,7 +83,7 @@
 
   html.mobile .step-hidden { opacity: 1; }
 
-  html.mobile :is(.counter, .help-hint, .help-overlay, .notes-overlay, .nav-hint) { display: none !important; }
+  html.mobile :is(.counter, .help-hint, .fullscreen-hint, .help-overlay, .notes-overlay, .nav-hint) { display: none !important; }
   html.mobile aside.notes { display: none; }
 
   html.mobile .mobile-notes {

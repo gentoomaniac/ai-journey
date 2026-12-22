@@ -66,6 +66,12 @@
 
   const toggleHelp = () => helpOverlay.classList.toggle("open");
 
+  function toggleFullscreen() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    // A refusal (no user gesture, or a browser that blocks it) just leaves the page as it is.
+    else document.documentElement.requestFullscreen().catch(() => {});
+  }
+
   const KEY_ACTIONS = {
     ArrowRight: next,
     ArrowDown: next,
@@ -81,7 +87,7 @@
     "?": toggleHelp,
     h: toggleHelp,
     Escape: () => helpOverlay.classList.remove("open"),
-    f: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()),
+    f: toggleFullscreen,
   };
 
   document.addEventListener("keydown", (event) => {
@@ -106,6 +112,17 @@
     toggleHelp();
   });
   helpOverlay.addEventListener("click", toggleHelp);
+
+  // A tap target for full screen, since phones and tablets have no f key. Hidden while full
+  // screen (Back or Esc leaves it) and where the browser can't do it (Safari on iPhone).
+  const fullscreenHint = document.querySelector(".fullscreen-hint");
+  const updateFullscreenHint = () => { fullscreenHint.hidden = !document.fullscreenEnabled || Boolean(document.fullscreenElement); };
+  fullscreenHint.addEventListener("click", (event) => {
+    event.currentTarget.blur();
+    toggleFullscreen();
+  });
+  document.addEventListener("fullscreenchange", updateFullscreenHint);
+  updateFullscreenHint();
 
   window.addEventListener("resize", fitStage);
   window.addEventListener("hashchange", showFromHash);
