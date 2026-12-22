@@ -17,7 +17,7 @@ not research/ or the deploy key; `PORT=` and `BIND=` change the address.
 | Home, End | first, last slide |
 | `t` | toggle light and dark theme (starts with the system theme) |
 | `n` | show or hide the speaker notes |
-| `f` | full screen (or tap "full screen" in the corner, on phones and tablets) |
+| `f` | full screen (or tap the maximize box in the corner, on phones and tablets) |
 | click a picture | show it large; a click or any key closes it |
 | `?`, `h` | show or hide the key list (or click "? keys" in the corner); Esc closes it |
 

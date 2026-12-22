@@ -113,10 +113,18 @@
   });
   helpOverlay.addEventListener("click", toggleHelp);
 
-  // A tap target for full screen, since phones and tablets have no f key. Hidden while full
-  // screen (Back or Esc leaves it) and where the browser can't do it (Safari on iPhone).
+  // A tap target for full screen, since phones and tablets have no f key: the classic maximize
+  // box, and the restore boxes while full screen. Hidden where the browser can't do it (Safari
+  // on iPhone).
   const fullscreenHint = document.querySelector(".fullscreen-hint");
-  const updateFullscreenHint = () => { fullscreenHint.hidden = !document.fullscreenEnabled || Boolean(document.fullscreenElement); };
+  const updateFullscreenHint = () => {
+    const isFullscreen = Boolean(document.fullscreenElement);
+    fullscreenHint.hidden = !document.fullscreenEnabled;
+    fullscreenHint.classList.toggle("is-fullscreen", isFullscreen);
+    const label = isFullscreen ? "Leave full screen" : "Full screen";
+    fullscreenHint.setAttribute("aria-label", label);
+    fullscreenHint.title = label;
+  };
   fullscreenHint.addEventListener("click", (event) => {
     event.currentTarget.blur();
     toggleFullscreen();

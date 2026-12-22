@@ -712,7 +712,10 @@
 </main>
 <div class="notes-overlay"></div>
 <div class="counter"></div>
-<button class="fullscreen-hint" type="button" hidden>full screen</button>
+<button class="fullscreen-hint" type="button" hidden aria-label="Full screen" title="Full screen">
+  <svg class="icon-maximize" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12"/><line x1="2" y1="4" x2="14" y2="4"/></svg>
+  <svg class="icon-restore" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5 V2 H14 V11 H11"/><line x1="5" y1="3.5" x2="14" y2="3.5"/><rect x="2" y="5" width="9" height="9"/><line x1="2" y1="6.5" x2="11" y2="6.5"/></svg>
+</button>
 <button class="help-hint" type="button">? keys</button>
 <div class="help-overlay" role="dialog" aria-label="Keyboard shortcuts">
   <dl>

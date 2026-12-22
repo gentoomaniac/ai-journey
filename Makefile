@@ -33,7 +33,7 @@ serve: $(VENV)/.installed
 	mkdir -p "$(SERVE_DIR)"
 	for f in $(SHIPPED); do ln -sfn "$(CURDIR)/$$f" "$(SERVE_DIR)/$$f"; done
 	@echo "Serving the deck at http://$(BIND):$(PORT)/ (Ctrl+C stops it)"
-	$(VENV)/bin/python -m http.server $(PORT) --bind $(BIND) --directory "$(SERVE_DIR)"
+	$(VENV)/bin/python scripts/serve.py $(PORT) --bind $(BIND) --directory "$(SERVE_DIR)"
 
 # The public mirror in public/, deck files only (see scripts/publish.sh).
 publish:
