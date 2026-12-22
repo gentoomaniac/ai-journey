@@ -24,6 +24,12 @@ not research/ or the deploy key; `PORT=` and `BIND=` change the address.
 The URL hash (`#7`) holds the current slide, so a reload stays on it. Swiping works on touch
 screens. The 16:9 stage scales to the window.
 
+On a phone or other narrow or portrait screen (up to 900px wide, or portrait up to 1100px) the
+deck is a scrolling page instead: all slides stacked, text reflowed, the speaker notes folded
+under each slide, `#12` scrolls to slide 12. Navigation keys, swipes and the overlays are off
+there; clicking a picture still shows it large. `js/mobile.js` switches it on, `css/mobile.css`
+styles it.
+
 PDF: print from Chrome (A4 or any size, background graphics on). Every slide is one page.
 
 ## Structure

@@ -10,7 +10,11 @@
   const SWIPE_MIN_PX = 60;
   let current = 0;
 
+  // js/mobile.js shows all slides as a scrolling page; none of the stage controls apply then.
+  const isMobile = () => document.documentElement.classList.contains("mobile");
+
   function fitStage() {
+    if (isMobile()) return;
     const scale = Math.min(window.innerWidth / STAGE_WIDTH, window.innerHeight / STAGE_HEIGHT);
     stage.style.setProperty("--scale", scale);
   }
@@ -47,6 +51,7 @@
   }
 
   function showFromHash() {
+    if (isMobile()) return;
     const number = parseInt(location.hash.slice(1), 10);
     show(Number.isNaN(number) ? 0 : number - 1);
   }
@@ -81,7 +86,7 @@
 
   document.addEventListener("keydown", (event) => {
     const action = KEY_ACTIONS[event.key];
-    if (!action || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (!action || isMobile() || event.ctrlKey || event.metaKey || event.altKey) return;
     event.preventDefault();
     action();
   });
@@ -89,7 +94,7 @@
   let swipeStartX = null;
   document.addEventListener("touchstart", (event) => { swipeStartX = event.touches[0].clientX; });
   document.addEventListener("touchend", (event) => {
-    if (swipeStartX === null) return;
+    if (swipeStartX === null || isMobile()) return;
     const dx = event.changedTouches[0].clientX - swipeStartX;
     swipeStartX = null;
     if (Math.abs(dx) >= SWIPE_MIN_PX) { if (dx < 0) next(); else previous(); }

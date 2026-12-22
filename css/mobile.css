@@ -1,0 +1,102 @@
+/* Mobile view: on a narrow or portrait screen the deck is a scrolling document, all slides
+   stacked. js/mobile.js sets the `mobile` class on <html>; nothing here applies without it. */
+
+/* Built by js/mobile.js; hidden everywhere except the mobile view, print included. */
+.chart-hint, .mobile-notes { display: none; }
+
+@media screen {
+  html.mobile, html.mobile body { height: auto; overflow: visible; }
+  html.mobile .stage {
+    position: static;
+    width: auto;
+    height: auto;
+    transform: none;
+    overflow-x: clip;
+    counter-reset: slide;
+  }
+
+  html.mobile .slide,
+  html.mobile .title-slide {
+    position: relative;
+    display: block;
+    padding: 28px 16px;
+    font-size: 17px;
+    line-height: 1.5;
+    border-bottom: 2px solid var(--grid);
+  }
+  html.mobile .slide::before {
+    counter-increment: slide;
+    content: counter(slide);
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* One size for running text: the deck's per-class sizes are meant for a 1600px stage. */
+  html.mobile .slide :is(ul, ol, p, li, div, span, b, table, dl, dt, dd, td, th) { font-size: 1em !important; }
+  html.mobile .slide :is(.small, .when, .label, figcaption, .shot-caption, .nav-hint, .chart-hint) { font-size: 14px !important; }
+  html.mobile .slide .date { font-size: 17px !important; margin-top: 24px; }
+  html.mobile .slide .subtitle { font-size: 22px !important; margin-top: 12px; }
+  html.mobile .slide .big-quote { font-size: 24px !important; margin-top: 20px; }
+  html.mobile .slide .fact .big { font-size: 40px !important; }
+  html.mobile .slide .badge { font-size: 16px !important; }
+
+  html.mobile h1 { font-size: 38px; }
+  html.mobile h2, html.mobile .chart-slide h2 { font-size: 28px; }
+  html.mobile h3 { font-size: 20px; }
+  html.mobile .lead { margin-bottom: 16px; }
+  html.mobile .slide :is(.contrast, .prompt, .chain-next) { margin-top: 16px; }
+  html.mobile li { margin-bottom: 8px; }
+
+  /* Every grid becomes one column. */
+  html.mobile .slide :is(.columns, .swarm, .facts, .gallery, .phase-list li, .dated-list li, .shot.pair > div) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  html.mobile .phase-list { margin-top: 20px; }
+  html.mobile .phase-list li { gap: 4px; margin-bottom: 20px; }
+  html.mobile .dated-list li { gap: 0; margin-bottom: 14px; }
+  html.mobile .rules-list { columns: 1; }
+  html.mobile .shot-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  html.mobile .shot-row .shot-caption { grid-column: 1 / -1; }
+  html.mobile .shot-pair-tall { gap: 12px; justify-content: stretch; }
+  html.mobile .shot-pair-tall .shot { flex: 1; min-width: 0; }
+  html.mobile .gallery .shot { width: 100%; }
+  html.mobile .card { padding: 16px; }
+
+  html.mobile .slide img { max-width: 100%; max-height: none; height: auto; }
+  html.mobile .card .shot img { height: auto; }
+
+  /* js/mobile.js wraps each chart; a wide one scrolls inside its wrapper, never the page. */
+  html.mobile .chart-scroll { overflow-x: auto; }
+  html.mobile .chart-scroll.wide .chart { min-width: 720px; }
+  html.mobile .chart-scroll.overflowing:not(.at-end) {
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  }
+  html.mobile .chart-hint { display: block; margin: 4px 0 0; font-size: 13px; text-align: right; color: var(--muted); }
+  html.mobile .chart-hint[hidden] { display: none; }
+
+  html.mobile table.lessons { font-size: 15px; }
+  html.mobile .lessons th, html.mobile .lessons td { padding: 6px 8px; }
+
+  html.mobile .step-hidden { opacity: 1; }
+
+  html.mobile :is(.counter, .help-hint, .help-overlay, .notes-overlay, .nav-hint) { display: none !important; }
+  html.mobile aside.notes { display: none; }
+
+  html.mobile .mobile-notes {
+    display: block;
+    margin-top: 20px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    font-size: 15px;
+  }
+  html.mobile .mobile-notes summary { cursor: pointer; font-weight: 600; color: var(--muted); }
+  html.mobile .mobile-notes .cue { margin: 10px 0 6px; font-weight: 700; color: var(--accent); }
+  html.mobile .mobile-notes ul { padding-left: 1.2em; }
+  html.mobile .mobile-notes li { margin-bottom: 4px; }
+}
