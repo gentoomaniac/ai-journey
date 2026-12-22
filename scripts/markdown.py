@@ -19,7 +19,7 @@ VOID_TAGS = {"img", "br", "meta", "link", "input", "hr", "image", "line", "path"
 LIST_START = re.compile(r"- |\d+\. ")
 SLIDE_WIDTH = 1600
 # The images show the slide only, without the deck's on-screen controls.
-HIDE_CONTROLS = "<style>.counter, .help-hint, .nav-hint { display: none !important }</style>"
+HIDE_CONTROLS = "<style>.counter, .help-hint, .fullscreen-hint, .nav-hint { display: none !important }</style>"
 WEBP_QUALITY = 80
 
 HEADER = """\
