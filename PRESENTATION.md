@@ -536,6 +536,8 @@ An excerpt of the FLUX coin prompt, written by Claude.
 
 > Small models execute, they don't judge.
 
+Next, from 12-22: a LoRA, a small add-on that teaches the image model my DK2 art style.
+
 <details>
 <summary>Notes</summary>
 
@@ -544,7 +546,7 @@ An excerpt of the FLUX coin prompt, written by Claude.
 - e.g. "analyse this picture, write the prompt that makes model Y include that character"
 - Sheet prompts: painted sheet, rendered turnaround (rounder), stylised (flat panels back), separate shape and style sets
 - Run 1 trusted a stale status line, so the scripts changed
-- LoRA fine-tuning: planned, not run
+- LoRA: guide and scripts ready, nothing trained yet (12-23)
 
 </details>
 

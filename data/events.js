@@ -34,7 +34,8 @@ window.EVENTS = {
     {date: "2026-12-09", text: "Developers rarely get Opus"},
     {date: "2026-12-15", text: "ways-of-working documents the setup"},
     {date: "2026-12-16", text: "PR-only merges and a revert guard"},
-    {date: "2026-12-16", text: "Task queue moves to Lanes boards"}
+    {date: "2026-12-16", text: "Task queue moves to Lanes boards"},
+    {date: "2026-12-22", text: "Coordinators switch to Opus 5.6"}
   ],
 
   // From the "Lessons learned" table in ways-of-working: the three incidents the deck tells.
