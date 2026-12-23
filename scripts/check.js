@@ -77,11 +77,13 @@ if (fs.existsSync(PRIVATE_WORDS_FILE)) {
     if (word && !word.startsWith("#")) PRIVATE_PATTERNS.push(new RegExp(word, "i"));
   }
 }
-const BINARY_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico"]);
+const BINARY_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".mp4"]);
 
-// index.html, README.md and every text file below the shipped directories.
+const PAGES = ["index.html", "dk2/index.html"];
+
+// The pages, README.md and every text file below the shipped directories.
 function shippedFiles() {
-  const files = ["index.html", "README.md", "PRESENTATION.md"];
+  const files = [...PAGES, "README.md", "PRESENTATION.md"];
   const walk = (dir) => {
     if (!fs.existsSync(path.join(root, dir))) return;
     for (const entry of fs.readdirSync(path.join(root, dir), {withFileTypes: true})) {
@@ -90,7 +92,7 @@ function shippedFiles() {
       else if (!BINARY_EXTENSIONS.has(path.extname(file).toLowerCase())) files.push(file);
     }
   };
-  for (const dir of ["css", "js", "data", "assets"]) walk(dir);
+  for (const dir of ["css", "js", "data", "assets", "dk2"]) walk(dir);
   return files.filter((file) => fs.existsSync(path.join(root, file)));
 }
 
@@ -104,13 +106,23 @@ function scanPrivacy() {
   }
 }
 
-// A missing image fails the check, except one marked data-placeholder: the slide shows a
-// dashed box with that name until the file arrives.
+// A missing image or poster fails the check, and so does an image without alt text, except one
+// marked data-placeholder: the slide shows a dashed box with that name until the file arrives.
 function checkImages() {
-  for (const [, attributes] of read("index.html").matchAll(/<img\s([^>]*)>/g)) {
-    const src = attributes.match(/(?:^|\s)src="([^"]+)"/);
-    if (!src) fail("an <img> in index.html has no src");
-    else if (!fs.existsSync(path.join(root, src[1])) && !/data-placeholder/.test(attributes)) fail(`image not found: ${src[1]}`);
+  for (const page of PAGES) {
+    const dir = path.dirname(page);
+    const exists = (src) => fs.existsSync(path.join(root, dir, src));
+    for (const [, attributes] of read(page).matchAll(/<img\s([^>]*)>/g)) {
+      const src = attributes.match(/(?:^|\s)src="([^"]+)"/);
+      if (!src) fail(`an <img> in ${page} has no src`);
+      else if (!exists(src[1]) && !/data-placeholder/.test(attributes)) fail(`image not found: ${src[1]}`);
+      else if (!/(?:^|\s)alt="[^"]+"/.test(attributes)) fail(`image without alt text: ${src[1]}`);
+    }
+    for (const [, attributes] of read(page).matchAll(/<video\s([^>]*)>/g)) {
+      for (const [, attribute, file] of attributes.matchAll(/(poster|src)="([^"]+)"/g)) {
+        if (!exists(file)) fail(`video ${attribute} not found: ${file}`);
+      }
+    }
   }
 }
 

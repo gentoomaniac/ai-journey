@@ -1,5 +1,5 @@
 #!/bin/sh
-# Publishes the deck to the public mirror: copies only the files that make up the deck into
+# Publishes the decks to the public mirror: copies only the files that make up the decks into
 # public/ (a git-ignored clone of the mirror with its own history), checks them for the private
 # words in research/private-patterns.txt, then commits and pushes. Nothing from research/ and no
 # history of this repo ever reaches the mirror.
@@ -26,7 +26,7 @@ make check
 find "$pub" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 items=""
 for item in index.html README.md PRESENTATION.md Makefile requirements.txt .gitignore \
-            css js data assets scripts; do
+            css js data assets dk2 scripts; do
   git cat-file -e "HEAD:$item" 2> /dev/null && items="$items $item"
 done
 # An empty list would archive the whole tree, research/ included.

@@ -7,7 +7,7 @@ HTML, CSS and JavaScript, no build step, no external requests, so it works offli
 ## Open and present it
 
 Open `index.html` in a browser (`file://` works), or run `make serve` and open
-http://127.0.0.1:8000/. It serves only the shipped files (index.html, css, js, data, assets),
+http://127.0.0.1:8000/. It serves only the shipped files (index.html, css, js, data, assets, dk2),
 not research/ or the deploy key; `PORT=` and `BIND=` change the address.
 
 | Key | Action |
@@ -56,7 +56,7 @@ lives outside `~/git`; set `DK2_MOD_REPO` if it is somewhere else.
 ```sh
 make check   # node --check on every script, data file sanity, images exist, privacy scan
 make shots   # one PNG per slide and theme, via headless Chrome
-make markdown   # PRESENTATION.md (text, screenshots, notes) and assets/slides, for GitHub
+make markdown   # PRESENTATION.md (text, screenshots, notes) and assets/slides of each deck, for GitHub
 ```
 
 ## Public mirror
@@ -65,6 +65,16 @@ make markdown   # PRESENTATION.md (text, screenshots, notes) and assets/slides, 
 the checks, copies only the deck files into it (never `research/`), refuses if a private word
 from `research/private-patterns.txt` shows up, then commits and pushes. Set it up once in the main checkout
 (the deploy key lives there) with `git clone <mirror url> public`.
+
+## A second deck: remastering Dungeon Keeper 2
+
+`dk2/` holds a second, stand-alone deck about an unofficial fan project: replacing the drawing of
+Dungeon Keeper 2 (1999) with the help of AI, without its source code. Open `dk2/index.html`, or read
+[its Markdown version](dk2/PRESENTATION.md). It has its own `dk2/deck.css` and `dk2/assets/` and reuses
+the shared `css/` and `js/`. `make serve` serves it at `/dk2/`.
+
+The project is not affiliated with the game's publisher. The game, its name and its original art belong
+to their owners; the pictures are here only to show the work.
 
 ## Privacy
 

@@ -90,15 +90,21 @@
     f: toggleFullscreen,
   };
 
+  // A clip with the focus keeps Space (play and pause) and its controls' swipes (scrubbing).
+  const isVideo = (element) => element instanceof HTMLVideoElement;
+
   document.addEventListener("keydown", (event) => {
     const action = KEY_ACTIONS[event.key];
     if (!action || isMobile() || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === " " && isVideo(event.target)) return;
     event.preventDefault();
     action();
   });
 
   let swipeStartX = null;
-  document.addEventListener("touchstart", (event) => { swipeStartX = event.touches[0].clientX; });
+  document.addEventListener("touchstart", (event) => {
+    swipeStartX = isVideo(event.target) ? null : event.touches[0].clientX;
+  });
   document.addEventListener("touchend", (event) => {
     if (swipeStartX === null || isMobile()) return;
     const dx = event.changedTouches[0].clientX - swipeStartX;

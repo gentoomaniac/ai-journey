@@ -30,11 +30,11 @@ December 2026
 
 Each time AI let me attempt more, the bottleneck moved.
 
-1. 1**Asking and copying** Dec 2025 to Oct 2026 Me, copying answers by hand
-2. 2**The agent in the repo** Oct 24 to Nov 11 Context: the agent sees the code
-3. 3**More projects** November Coordinating specialists
-4. 4**Controlling the system** December Capacity, rules, a task queue
-5. 5**Local models and judgement** Dec 19 on Judging what small models make
+1. **Asking and copying** Dec 2025 to Oct 2026 Me, copying answers by hand
+2. **The agent in the repo** Oct 24 to Nov 11 Context: the agent sees the code
+3. **More projects** November Coordinating specialists
+4. **Controlling the system** December Capacity, rules, a task queue
+5. **Local models and judgement** Dec 19 on Judging what small models make
 
 <details>
 <summary>Notes</summary>

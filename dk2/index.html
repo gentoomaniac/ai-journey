@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remastering Dungeon Keeper 2 with AI</title>
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/deck.css">
+<link rel="stylesheet" href="../css/charts.css">
+<link rel="stylesheet" href="../css/shots.css">
+<link rel="stylesheet" href="../css/mobile.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<svg class="arrow-defs" width="0" height="0" aria-hidden="true"><defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+</defs></svg>
+<main class="stage">
+
+
+<!-- 1 · title -->
+<section class="slide title-slide">
+  <h1>Remastering Dungeon Keeper 2 with AI</h1>
+  <p class="subtitle">New drawing, original game logic, no source code. A project in progress</p>
+  <p class="date">December 2026</p>
+  <p class="nav-hint">An unofficial fan project on a purchased copy of the game, not affiliated with its publisher.</p>
+  <aside class="notes"><p class="cue">A report from the middle of the work</p><ul><li>One person and a set of AI models, one old game</li><li>I started by improving the original engine, hit its limits, and then began to replace its drawing</li><li>I have no source code, so the game's logic stays and the drawing is replaced piece by piece</li><li>The aim is to keep it playable; that is an aim, not a record, some versions hung or crashed</li><li>This is my own project on a copy I bought, not an official one</li><li>First, what the game is and who is working on it</li></ul></aside>
+</section>
+
+<!-- 2 · the game and the project -->
+<section class="slide">
+  <h2>The game and the project</h2>
+  <div class="columns text-pic">
+    <div>
+      <p class="lead small">In Dungeon Keeper 2 (1999) you are the villain: you dig out an underground lair, lure monsters into it and fight off the heroes who come to stop you. The dungeon heart is your life: if it is destroyed, you lose.</p>
+      <ul class="compact-list">
+        <li>One person and a set of AI agents: AI sessions that work on a task by themselves and report back</li>
+        <li>The aim: keep the game playable at every step</li>
+        <li>An unofficial fan project, not affiliated with the game's publisher; nothing to download</li>
+      </ul>
+    </div>
+    <figure class="shot fit" style="--pic-height: 560px">
+      <img src="assets/dungeon-d3d11.webp" alt="In-game screenshot of a dungeon corridor seen from above, with torches, a treasure chest and two small creatures">
+      <figcaption>A dungeon in the game (in-game screenshot, 20 Dec).</figcaption>
+    </figure>
+  </div>
+  <aside class="notes"><p class="cue">The game, then the team</p><ul><li>You dig, lure monsters in, and defend against the heroes</li><li>The dungeon heart is the player's life, which is why it matters later</li><li>An agent is an AI session that works on a task by itself and reports back</li><li>I direct and judge; the agents build, check and review</li><li>Playable at every step is the aim; it did not always hold</li><li>Next, the state so far</li></ul></aside>
+</section>
+
+<!-- 3 · old above, new below -->
+<section class="slide">
+  <h2>Old above, new below</h2>
+  <p class="lead">The state so far: eight creatures have new models installed, and I have seen most of them in the game. They use the original 1999 animations.</p>
+  <figure class="shot fit" style="--pic-height: 520px">
+    <img src="assets/portraits-old-above-new-below.webp" alt="Seven creature portraits in two rows: the original 1999 art above, the new models below">
+    <figcaption>The menu portraits: original art above, new models below (preview render).</figcaption>
+  </figure>
+  <aside class="notes"><p class="cue">Where the project stands, not a finished remaster</p><ul><li>The upper row is the original art, the lower row the new models</li><li>Eight are installed, most of them seen in the game; the picture shows the first seven</li><li>The new models are not new games: they use the old animations</li><li>How did I get here? I started by trying to improve the original engine</li></ul></aside>
+</section>
+
+<!-- 4 · first: the limits of the old engine -->
+<section class="slide">
+  <h2>First: push the old engine to its limits</h2>
+  <p class="lead">12-13 Nov: bigger textures, a denser Imp (the small worker creature that digs the lair), widescreen, all inside the original engine. Then I hit these walls.</p>
+  <div class="columns three limits">
+    <div class="fact"><div class="big">128 × 128</div><div class="text">the largest texture (in pixels) its 3D drawing takes</div></div>
+    <div class="fact"><div class="big">255</div><div class="text">points and 255 triangles: the most one piece of a model can have</div></div>
+    <div class="fact"><div class="big">640 × 480</div><div class="text">the size the main menu always runs at</div></div>
+  </div>
+  <p class="contrast small">The way around: larger textures swapped in behind the engine's back worked in the game on 13 Nov. But that is where improving from the inside ended.</p>
+  <aside class="notes"><p class="cue">I did not start by replacing anything</p><ul><li>Tried inside the engine: widescreen through the game's settings (1920x1080), a denser Imp, AI upscales of the world textures</li><li>Read in the program: textures at most 128x128, 255 points and 255 triangles per part, 128 parts per model</li><li>Seen in the game: an Imp with up to 449 triangles in one part fell into shards</li><li>1920x1080 ran, but with 4:3 menus and a stretched panel</li><li>13 Nov: 512 px textures swapped in behind the engine's back worked</li><li>To go further I needed to know whether the game could run without drawing the picture itself</li></ul></aside>
+</section>
+
+<!-- 5 · reading a program without its source -->
+<section class="slide">
+  <h2>Reading a program without its source</h2>
+  <div class="columns two">
+    <div>
+      <p class="lead">One narrow question at a time, put to an AI that reads the program:</p>
+      <ol class="steps">
+        <li><span class="badge">1</span><span>Which function draws this?</span></li>
+        <li><span class="badge">2</span><span>What does it read?</span></li>
+        <li><span class="badge">3</span><span>Who else needs the result?</span></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Ghidra</h3>
+      <p>A tool that turns a finished program back into readable code (C). Flame, an open-source patch for the game, had already named many of the functions.</p>
+      <p class="label">The find</p>
+      <p>The game keeps its logic and its drawing apart.</p>
+    </div>
+  </div>
+  <aside class="notes"><p class="cue">Study first, with narrow questions</p><ul><li>18 Dec: main loop, rendering, world and creatures studied</li><li>A function is a named piece of code; without the source they have no names, so naming them is half the work</li><li>13 Nov: I built my own copy of Flame</li><li>The separation of logic and drawing is what made the next idea possible</li><li>Once I found that the game kept those jobs separate, I could change how it drew without changing what it decided</li></ul></aside>
+</section>
+
+<!-- 6 · the idea -->
+<section class="slide">
+  <h2>Replace the drawing, keep the logic</h2>
+  <p class="lead">The idea I settled on, 18 Dec: the game still decides what to draw. A new renderer, the code that turns that into a picture, takes over the drawing.</p>
+  <svg class="chart graph" viewBox="0 0 1440 380" role="img" aria-label="The game's logic, untouched, produces a list of what to draw. The old drawing code is skipped; the new renderer draws it to the screen. If the new renderer fails, the old drawing is used.">
+    <g class="node node-plain"><rect x="2" y="135" width="300" height="110" rx="12"/>
+      <text x="152" y="182" class="node-title">Game logic</text>
+      <text x="152" y="216" class="node-sub">original, untouched</text></g>
+    <g class="node node-plain"><rect x="370" y="135" width="300" height="110" rx="12"/>
+      <text x="520" y="182" class="node-title">What to draw</text>
+      <text x="520" y="216" class="node-sub">shapes, textures, places</text></g>
+    <g class="node node-plain node-experiment"><rect x="780" y="10" width="300" height="110" rx="12"/>
+      <text x="930" y="57" class="node-title">Old drawing code</text>
+      <text x="930" y="91" class="node-sub">skipped while new works</text></g>
+    <g class="node node-game"><rect x="780" y="260" width="300" height="110" rx="12"/>
+      <text x="930" y="307" class="node-title">New renderer</text>
+      <text x="930" y="341" class="node-sub">new, on the graphics card</text></g>
+    <g class="node node-plain"><rect x="1138" y="135" width="300" height="110" rx="12"/>
+      <text x="1288" y="205" class="node-title">The screen</text></g>
+    <line x1="306" y1="190" x2="366" y2="190" class="edge"/>
+    <path d="M674,160 L776,95" class="edge edge-dashed"/>
+    <path d="M674,220 L776,285" class="edge"/>
+    <path d="M1084,95 L1134,160" class="edge edge-dashed"/>
+    <path d="M1084,285 L1134,220" class="edge"/>
+  </svg>
+  <p class="contrast">Where the new renderer can't match the original, the player sees the original, by design.</p>
+  <aside class="notes"><p class="cue">The one idea the project rests on</p><ul><li>18 Dec: first the idea of porting the game to another engine, then the question whether the drawing could simply be replaced</li><li>I decided that evening: replacing it is the only way to really improve, instead of just reaching the limits</li><li>Goals then: 4k textures, realistic fire and water, crumbling walls</li><li>A renderer is the code that turns the game's list into a picture; a back end is the part that does the drawing</li><li>The logic stayed untouched until 23 Dec, when work on a first small rule change began (last slide)</li><li>Dashed: the old path, the fallback; this is the rule, not the state (last slide)</li><li>The first new back end drew the same picture</li></ul></aside>
+</section>
+
+<!-- 7 · same picture, no gain yet -->
+<section class="slide">
+  <h2>Same picture, no gain yet</h2>
+  <p class="lead">19-20 Dec: a new back end drew exactly the same picture as before. That was the point.</p>
+  <div class="columns three limits">
+    <div class="fact"><div class="big">19-20 Dec</div><div class="text">the new back end, on Direct3D 11, a modern graphics interface</div></div>
+    <div class="fact"><div class="big">Same</div><div class="text">picture as the old one, no gain yet</div></div>
+    <div class="fact"><div class="big">Ready</div><div class="text">a modern place to draw from</div></div>
+  </div>
+  <p class="contrast small">It looks like nothing and carries everything after it.</p>
+  <aside class="notes"><p class="cue">A milestone that looks like nothing</p><ul><li>Direct3D 11 is a modern graphics interface; the new back end draws through it</li><li>Same picture was the goal: a modern place to draw from</li><li>The old code still draws menus, text and more; its output goes through this layer</li><li>The first replacement drew the same picture, but I was still patching the old menu and screen code, and then the save dialog hung</li></ul></aside>
+</section>
+
+<!-- 8 · turning point: stop patching -->
+<section class="slide">
+  <h2>Turning point: stop patching</h2>
+  <p class="lead small">Even with the new back end, the screen code was still being patched: each fix broke something else (the save dialog hung). On 22 Dec I made it a rule: no more patching, all drawing gets replaced.</p>
+  <div class="columns two">
+    <figure class="shot fit" style="--pic-height: 400px">
+      <img src="assets/menu-16x9-broken.webp" alt="In-game screenshot of the main menu at 16:9, drawn wrongly: a black bar across the bottom and yellow guide lines over the picture">
+      <figcaption>Menu at 16:9, broken (in-game screenshot).</figcaption>
+    </figure>
+    <figure class="shot fit" style="--pic-height: 400px">
+      <img src="assets/menu-16x9-fixed.webp" alt="In-game screenshot of the same main menu, fixed, with a glowing orb and light rays in the middle">
+      <figcaption>Fixed (in-game screenshot, a different view).</figcaption>
+    </figure>
+  </div>
+  <aside class="notes"><p class="cue">Each fix broke something else, so I changed the rule</p><ul><li>Five steps for each thing on screen, from reading to replacing: find the function that creates it, note its inputs and what reads its output, such as mouse clicks</li><li>Then copy the inputs each frame and draw the new version</li><li>Tell the game to skip its version only once the new one is certain to appear; if anything fails, the player sees the original</li><li>Last, a key that switches between old and new while playing</li><li>The two menu views are not the same camera</li><li>The rule says replace all; today menus and text are still drawn by the old code</li></ul></aside>
+</section>
+
+<!-- 9 · say how sure you are -->
+<section class="slide">
+  <h2>Say how sure you are</h2>
+  <p class="lead">Every finding got one of four labels. From here on, the slides say how far the evidence goes.</p>
+  <div class="columns three sure">
+    <div class="card"><h3>read</h3><p>Seen in the decompiled code.</p></div>
+    <div class="card"><h3>checked</h3><p>Read, and compared with a second source such as the game's data.</p></div>
+    <div class="card"><h3>confirmed</h3><p>Seen in the running game or proven by a test.</p></div>
+    <div class="card"><h3>expected</h3><p>A guess that fits, still to be proven.</p></div>
+  </div>
+  <p class="contrast">An AI states guesses and facts in the same tone, and the next AI builds on both.</p>
+  <aside class="notes"><p class="cue">The label travels with the finding</p><ul><li>Four labels: read, checked, confirmed, expected (a guess that fits, still to be proven)</li><li>Without labels a guess in one session becomes a fact in the next</li><li>The slides use the same idea: seen in the game, passed a check, or only a preview</li><li>The same habit matters most on numbers, and the first number is speed</li></ul></aside>
+</section>
+
+<!-- 10 · measure before you optimise -->
+<section class="slide">
+  <h2>Measure before you optimise</h2>
+  <div class="columns two fps">
+    <svg class="chart graph fps-chart" viewBox="0 0 560 440" role="img" aria-label="Frames per second in a big dungeon: 29 before, 60 after, at the cap">
+      <g class="axis"><line x1="20" y1="380" x2="540" y2="380"/></g>
+      <rect x="70" y="235" width="170" height="145" class="s-other"/>
+      <rect x="320" y="80" width="170" height="300" class="s-1"/>
+      <text x="155" y="215" class="value" text-anchor="middle">29 fps</text>
+      <text x="405" y="60" class="value" text-anchor="middle">60 fps</text>
+      <text x="155" y="418" class="tick" text-anchor="middle">before</text>
+      <text x="405" y="418" class="tick" text-anchor="middle">after (at the cap)</text>
+    </svg>
+    <div>
+      <p class="lead small">A profiler (a tool that shows where the time goes) showed the processor preparing every triangle and painting shadows in software, about a quarter of each frame.</p>
+      <ul class="compact-list">
+        <li>World geometry stays on the graphics card</li>
+        <li>Repeated objects are drawn in groups</li>
+        <li>Shadows are made on the card</li>
+      </ul>
+      <p class="caveat">Measured, in a big dungeon. The two views were not identical.</p>
+    </div>
+  </div>
+  <aside class="notes"><p class="cue">I guessed at speed first; the profiler told another story</p><ul><li>Speed was not why I replaced the drawing: the processor finding was read on 18 Dec, measured only on 22 Dec (29 fps); it is the later reward</li><li>Measured: 29 fps before, at the 60 fps cap after; 60 is the cap I set</li><li>23 Dec: about 52 fps at the end of a very full dungeon</li><li>A fix for that is built, not yet tried</li><li>A frame is one picture; 60 a second means about 16 ms each</li><li>That is what changed about how the game draws; to explain what I was giving it to draw, rewind to November and a pile of gold</li></ul></aside>
+</section>
+
+<!-- 11 · upscaling and the coins -->
+<section class="slide">
+  <h2>The AI's first job: just make it bigger</h2>
+  <p class="lead small">Back to November. 13 Nov: an AI upscaler went over every world texture under 128 pixels. It can invent surface, but not objects it can't see. The gold coins, 4 to 10 pixels wide, became blobs.</p>
+  <figure class="shot fit" style="--pic-height: 420px">
+    <img src="assets/coins-original-upscaled-redrawn.webp" alt="The same pile of gold coins three times: the original, the AI upscale that turned the coins into soft blobs, and the redrawn pile of crisp coins with faces">
+    <figcaption>The original, the AI upscale, and redrawn on 20 Dec (game textures).</figcaption>
+  </figure>
+  <div class="columns coins-fix">
+    <p>The fix: code finds every coin in the pile and stamps one of 16 faces on it. A local image model drew the faces, after a replica of the cursed coin from Pirates of the Caribbean.</p>
+    <figure class="shot faces">
+      <img src="assets/coin-faces.webp" alt="Eight of the generated coin faces: ancient gold coins with skulls, demons and glyphs">
+      <figcaption>Eight of the 16 faces (AI pictures).</figcaption>
+    </figure>
+  </div>
+  <aside class="notes"><p class="cue">Small things must be drawn, not enlarged</p><ul><li>The jump back: this is November, before any of the replacing</li><li>The upscaler: Real-ESRGAN, running on my own graphics card; results scaled back to the engine's 128 pixels</li><li>Other tiny detail broke too: smoke and sparkles became hard strings</li><li>20 Dec, three rounds in a day: plain coins drawn by code, then with symbols, then faces modelled on the replica coin I sent as a template</li><li>Lesson: code for the placement, a generator for the art</li><li>The coins showed what enlargement couldn't recover; the Goblin showed what a text description couldn't preserve</li></ul></aside>
+</section>
+
+<!-- 12 · creatures: three attempts -->
+<section class="slide">
+  <h2>Creatures: three attempts</h2>
+  <div class="attempt-row">
+    <figure class="shot">
+      <img src="assets/goblin-original-front.webp" alt="Preview render of the original 1999 Goblin seen from the front: low-polygon, green, with a horned helmet and a sword">
+      <figcaption>The 1999 original (preview render)</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="assets/goblin-shaped-by-code.webp" alt="Preview render of the first Goblin shaped by code: a thin green figure with a horned helmet that looks like a toy">
+      <figcaption><b>1</b> Shaped by code: looked like a toy (preview render)</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="assets/goblin-from-text.webp" alt="AI picture of a Goblin made from a text description: a scarred green goblin with a black helmet and crossed leather straps, unlike the original">
+      <figcaption><b>2</b> Pictures from a text description: missed the original (AI picture)</figcaption>
+    </figure>
+    <figure class="shot good">
+      <img src="assets/goblin-from-render.webp" alt="AI picture of a Goblin made from a render of the original: a lean green goblin with a horned helmet and a brown loincloth, close to the original">
+      <figcaption><b>3</b> Pictures based on a render of the original: how it works now (AI picture)</figcaption>
+    </figure>
+  </div>
+  <aside class="notes"><p class="cue">The AI needs to see the original</p><ul><li>The first Goblin, in November, was built by code: it worked and looked like a toy</li><li>Describing a creature in words to an image model gave something else</li><li>Showing the model a render of the original keeps the character</li><li>The next slide shows the path from picture to game</li></ul></aside>
+</section>
+
+<!-- 13 · from picture to game -->
+<section class="slide">
+  <h2>From picture to game</h2>
+  <div class="columns two path">
+    <ol class="steps">
+      <li><span class="badge">1</span><span>Render the original from all sides and write down what is there, part by part</span></li>
+      <li><span class="badge">2</span><span>Make a turnaround and a reference sheet, and pick the best <i>(me, with Gemini)</i></span></li>
+      <li><span class="badge">3</span><span>Turn the pictures into a 3D model <i>(a local AI model)</i></span></li>
+      <li><span class="badge">4</span><span>Clean the mesh and project the painted colours onto it</span></li>
+      <li><span class="badge">5</span><span>Work out a skeleton from the original's movements and attach the new body</span></li>
+      <li><span class="badge">6</span><span>Compare old and new side by side, then put it in the game</span></li>
+    </ol>
+    <div class="pic-stack">
+      <figure class="shot">
+        <img src="assets/troll-original-views.webp" alt="Preview render of the original 1999 Troll from three angles, low-polygon and green, holding a big hammer">
+        <figcaption>Step 1: the original Troll (preview render)</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/troll-ai-sheet.webp" alt="AI picture of a new Troll seen from the front, side and back: a green, bald, big-nosed troll in a leather loincloth">
+        <figcaption>Step 2: the reference sheet (AI picture)</figcaption>
+      </figure>
+    </div>
+  </div>
+  <p class="milestone"><b>21 Dec:</b> an Imp, the first creature made completely from AI concept art and built with a local model. Standing at first; moving with the original animations the night after.</p>
+  <aside class="notes"><p class="cue">Six steps; the judging stays with me</p><ul><li>Gemini is Google's image model; the image-to-3D model runs locally</li><li>A turnaround is one figure seen from the front, the side and the back</li><li>A mesh is the creature's surface as a net of triangles</li><li>The pictures show the Troll at steps 1 and 2</li><li>Eight creatures have gone through it so far, all installed</li><li>The Imp stood still on 21 Dec; whether the old movements fit the new bodies is the next slide</li></ul></aside>
+</section>
+
+<!-- 14 · old movements, new bodies -->
+<section class="slide">
+  <h2>Old movements, new bodies</h2>
+  <p class="lead small">The game stores no skeleton, only every point in every frame. The bones are calculated from how the points move.</p>
+  <div class="columns two clips">
+    <figure class="shot">
+      <img src="assets/bile-demon-original-and-new.webp" alt="A render of the Bile Demon: the original 1999 model on the left, the new model on the right">
+      <figcaption>Bile Demon: original left, new right (preview render).</figcaption>
+    </figure>
+    <figure class="shot">
+      <video controls muted loop playsinline preload="metadata" poster="assets/imp-digging-poster.webp" src="assets/imp-digging-old-and-new.mp4" aria-label="A clip of the Imp digging: the original model on the left, an earlier new design on the right"></video>
+      <figcaption>The Imp digging, old beside new (preview render, an older Imp design).</figcaption>
+    </figure>
+  </div>
+  <p class="contrast small">Stiff things (weapons, helmets, horns) are separate pieces, or steel would bend like rubber. All 1,145 animation files the game ships pass the checks of a new drawing path that is not in use yet.</p>
+  <aside class="notes"><p class="cue">The old animations drive the new bodies</p><ul><li>Each animation is a list of point positions per frame; a skeleton is fitted afterwards</li><li>Stiff things are made as separate pieces</li><li>1,145 is every animation file the game ships, creatures and objects; the check is on the data, not a play test</li><li>The clip shows an older Imp design, not the one in the game now</li><li>The animation checks told me about the data, not what would happen on screen in a real dungeon</li></ul></aside>
+</section>
+
+<!-- 15 · it looked right in the preview -->
+<section class="slide">
+  <h2>It looked right in the preview</h2>
+  <div class="columns text-pic">
+    <div>
+      <p class="lead">The glow was fine in the preview. In the real game it flooded the screen: red markings on the floor counted as light.</p>
+      <p class="big-quote small-quote">Previews lack the game's surprises.</p>
+    </div>
+    <figure class="shot fit" style="--pic-height: 560px">
+      <img src="assets/glow-far-too-strong.webp" alt="In-game screenshot of a dungeon floor where a huge red glow floods a whole row of tiles and spills over the edge">
+      <figcaption>The glow, far too strong (in-game screenshot).</figcaption>
+    </figure>
+  </div>
+  <aside class="notes"><p class="cue">The preview was clean; the game is not</p><ul><li>Glow: a soft light around bright things, made on the graphics card</li><li>The game has red markings the preview never had; the new glow took them for light sources</li><li>23 Dec, found in the first real play test: my verdict was that the glow was far too intense</li><li>The latest versions of the glow have only passed checks; I have not seen them in the game</li><li>Lesson: get it into the game early</li><li>The glow mistook floor markings for light; the water made a similar mistake with lights the original game kept invisible</li></ul></aside>
+</section>
+
+<!-- 16 · ten invisible lights on every tile -->
+<section class="slide">
+  <h2>Ten invisible lights on every tile</h2>
+  <p class="lead small">Water showed a grid of glowing dots: the game puts about ten invisible lights on every tile. In the fix they only tint it, and the dots are gone in the game.</p>
+  <div class="columns water">
+    <figure class="shot fit" style="--pic-height: 540px">
+      <img src="assets/water-blobs-bug.webp" alt="In-game screenshot of water between rock walls, covered in a regular grid of glowing orange blobs">
+      <figcaption>In the game: the bug (in-game screenshot).</figcaption>
+    </figure>
+    <figure class="shot fit" style="--pic-height: 540px">
+      <img src="assets/water-preview-bug-and-fix.webp" alt="Two preview renders of the same water, each at two distances: with the grid of glowing dots on the left, without it on the right">
+      <figcaption>Bug left, fix right, two distances (preview render).</figcaption>
+    </figure>
+  </div>
+  <aside class="notes"><p class="cue">A hidden detail of the old game</p><ul><li>The game uses invisible lights on each tile for its own lighting</li><li>The new water treated every one as a real light and made a dot of it</li><li>The fix: those lights only tint the water; seen in the game on 23 Dec</li><li>Water looked wrong once it ran; smoke had trouble even getting that far</li></ul></aside>
+</section>
+
+<!-- 17 · 56 seconds of smoke -->
+<section class="slide">
+  <h2>56 seconds of smoke</h2>
+  <p class="lead">The first smoke effect froze the game. One shader, a small program that runs on the graphics card, took about 35 seconds to compile. The rest of the freeze is unexplained.</p>
+  <div class="columns three">
+    <div class="fact"><div class="big">56 s</div><div class="text">one stretch of freeze, in the log</div></div>
+    <div class="fact"><div class="big">35 s</div><div class="text">one shader to compile, timed alone</div></div>
+    <div class="fact"><div class="big">0.16 s</div><div class="text">after the rewrite</div></div>
+  </div>
+  <p class="contrast">Now all shaders are made at game start, and a check rejects slow ones. The rewrite passed that check.</p>
+  <aside class="notes"><p class="cue">The bug was in how long one program took to prepare</p><ul><li>Compiling: turning the shader's text into something the graphics card runs</li><li>The 56 s is one stretch in the log, nearly all inside drawing</li><li>The rewritten shader compiles in 0.16 s; making everything at game start should mean no freeze while playing</li><li>Whether the freeze is gone in the game is part of the next test</li><li>Smoke gave me a number I could test; with lava, timing a frame couldn't tell me whether it looked right</li></ul></aside>
+</section>
+
+<!-- 18 · lava, by eye -->
+<section class="slide">
+  <h2>Lava, by eye</h2>
+  <div class="columns text-pic lava">
+    <div>
+      <p class="lead">Lava went through several versions, guided by reference pictures. I judged each one by eye.</p>
+      <p class="small">Cost, measured outside the game with a screen full of lava at 2560x1440: 1.35 ms a frame, against 0.95 ms.</p>
+    </div>
+    <figure class="shot fit" style="--pic-height: 560px">
+      <img src="assets/lava-versions.webp" alt="Four preview renders of the same lava pool in different versions, from busy and spotty to smooth and glowing">
+      <figcaption>Lava versions (preview render).</figcaption>
+    </figure>
+  </div>
+  <aside class="notes"><p class="cue">No number says "looks like lava"</p><ul><li>1.35 ms is the new lava, 0.95 ms the one before; both measured outside the game</li><li>A millisecond is a thousandth of a second; a frame at 60 fps has about 16</li><li>Seen in the game: a first lava that was ok, but I wanted it thicker</li><li>The new lava is in review, not yet seen in the game</li><li>With lava I judged the versions; with the dungeon heart I had to supply the design</li></ul></aside>
+</section>
+
+<!-- 19 · four rounds of prompts, one human design -->
+<section class="slide">
+  <h2>Four rounds of prompts, one human design</h2>
+  <p class="lead small">The dungeon heart is the player's life. For it, the AI's prompts gave a cut cake, a pile of organs, a hot tub. My own design solved it, and a first model of it is in the game.</p>
+  <div class="columns heart">
+    <figure class="shot fit" style="--pic-height: 470px">
+      <img src="assets/heart-final-design.webp" alt="AI picture of the final dungeon heart design: a stone basin with a glowing red heart, three horned stone gargoyles and an arch">
+      <figcaption>My design, made with ChatGPT (AI picture).</figcaption>
+    </figure>
+    <div>
+      <figure class="shot fit" style="--pic-height: 130px">
+        <img src="assets/dungeon-heart-original-views.webp" alt="Four preview renders of the original 1999 dungeon heart: a stone basin with pink stone arches, from four angles">
+        <figcaption>The 1999 original (preview render).</figcaption>
+      </figure>
+      <figure class="shot strip">
+        <div>
+          <img src="assets/heart-failed-cut-cake.webp" alt="AI picture of a failed attempt: a red, muscle-like dome cut in half, like a cake">
+          <img src="assets/heart-failed-pile-of-organs.webp" alt="AI picture of a failed attempt: a pile of red organs with pipes and chains">
+          <img src="assets/heart-failed-hot-tub.webp" alt="AI picture of a failed attempt: a stone hot tub with gargoyles and a red heart inside">
+        </div>
+        <figcaption>The failed rounds (AI pictures).</figcaption>
+      </figure>
+    </div>
+  </div>
+  <aside class="notes"><p class="cue">The AI could not find the picture in my head</p><ul><li>Prompts written by the AI itself, four rounds, three kinds of failure: a cut cake (it came twice), a pile of organs, a hot tub</li><li>My own design, made with ChatGPT, came next to the original and worked</li><li>23 Dec: the model beats in the game; its funnel and mana fountain are installed, not seen yet</li><li>Judging a look is the human's job</li><li>The heart shows where I had to take over; the coding work had a different division of labor</li></ul></aside>
+</section>
+
+<!-- 20 · who did what -->
+<section class="slide">
+  <h2>Who did what</h2>
+  <div class="columns two who">
+    <div class="card">
+      <h3>Me</h3>
+      <ul>
+        <li>Direction, and every verdict on looks: glow too strong, light shining through walls, how thick the lava should be</li>
+        <li>All creature pictures and play tests</li>
+        <li>Many causes, found by eye</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The agents</h3>
+      <ul>
+        <li>One coordinates</li>
+        <li>Workers build, each in a separate copy of the code</li>
+        <li>Others review</li>
+        <li>A model from another vendor checks code that could crash the game</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><p class="cue">The split that worked</p><ul><li>My verdicts on looks were the input no check could give</li><li>Examples found by eye: an unscaled screen layer still caught clicks; the creature held by the hand is a 3D model, where the coordinator was wrong</li><li>Reviews found real crashes before I could meet them</li><li>Even with separate builders and reviewers, some checks still passed the wrong thing</li></ul></aside>
+</section>
+
+<!-- 21 · what went wrong, what I do now -->
+<section class="slide">
+  <h2>What went wrong, what I do now</h2>
+  <table class="lessons large">
+    <thead><tr><th>What happened</th><th>What I do now</th></tr></thead>
+    <tbody>
+      <tr><td>Shadows were missing: code and test had up and down swapped alike</td><td>Tests with real numbers from the game</td></tr>
+      <tr><td>A failed build reported success</td><td>Read the build's own result</td></tr>
+      <tr><td>A crash looked like a graphics bug. The cause: a save written by an autosave timer that ran backwards</td><td>Read the crash report first</td></tr>
+      <tr><td>A spider came out with six legs</td><td>Count and compare</td></tr>
+    </tbody>
+  </table>
+  <aside class="notes"><p class="cue">Four mistakes, each with a rule</p><ul><li>Shadows: the code and the test were wrong in the same way, so the test passed</li><li>The build: a script said OK while the build had failed</li><li>The spider: an image model drew it with six legs</li><li>Those are the rules I use now; the next slide sums them up</li></ul></aside>
+</section>
+
+<!-- 22 · five lessons so far -->
+<section class="slide">
+  <h2>Five lessons so far</h2>
+  <ol class="steps big">
+    <li><span class="badge">1</span><span>Measure before you optimise</span></li>
+    <li><span class="badge">2</span><span>Say how sure you are</span></li>
+    <li><span class="badge">3</span><span>Get it into the game early</span></li>
+    <li><span class="badge">4</span><span>Let a second pair of eyes look</span></li>
+    <li><span class="badge">5</span><span>The human judges the look</span></li>
+  </ol>
+  <aside class="notes"><p class="cue">Each lesson has a slide behind it</p><ul><li>1: the profiler (slide 10)</li><li>2: the four labels (slide 9)</li><li>3: the glow looked right in the preview and flooded the game (15)</li><li>4: reviews found crashes before I did (20)</li><li>5: the heart (19)</li><li>Those are the rules I'm using now, and here is what still has to pass them</li></ul></aside>
+</section>
+
+<!-- 23 · where it stands today -->
+<section class="slide">
+  <h2>Where it stands on 23 December</h2>
+  <div class="columns three open">
+    <div class="card">
+      <h3>Seen in the game</h3>
+      <ul><li>World and most objects</li><li>Creature shadows</li><li>Water; first versions of lava, glow, lava smoke</li><li>Most of the eight new creatures</li><li>The new dungeon heart</li></ul>
+    </div>
+    <div class="card">
+      <h3>Only checked or previewed</h3>
+      <ul><li>Latest lava, glow, smoke</li><li>The heart's funnel and mana fountain</li><li>The 1,145 animations on the new path</li></ul>
+    </div>
+    <div class="card">
+      <h3>Next</h3>
+      <ul><li>I play the installed version</li><li>Faster drawing of old creatures in a big dungeon</li><li>Dwarf, Knight, a rebuilt Troll</li><li>A first change to the game's rules: creatures walk round the heart, not through it</li></ul>
+    </div>
+  </div>
+  <p class="contrast small">Still drawn by the old code: menus, text, the panels on screen while playing, the campaign map, movies, and creatures without a new model.</p>
+  <p class="contrast small">The engine's limits started it; getting each replacement to hold up in the real game is the work.</p>
+  <aside class="notes"><p class="cue">Not finished, and not claimed to be</p><ul><li>State at midday on 23 Dec; it changes by the hour</li><li>Water is liked, its square shore corners are not; rounder shores are being built</li><li>The faster drawing of old creatures is built but switched off</li><li>A LoRA, a small add-on that teaches the image model this art style, is prepared; nothing is trained yet</li><li>Nothing here is released or downloadable</li></ul></aside>
+</section>
+
+<!-- backup · timeline -->
+<section class="slide">
+  <h2>Timeline</h2>
+  <div class="columns two bursts">
+    <div class="card">
+      <h3>November: improve the original engine</h3>
+      <ul class="dated-list">
+        <li><b>12-16</b><span>Tools to unpack, change and repack the game's files; a Blender add-on for its models</span></li>
+        <li><b>12-13</b><span>Widescreen, a denser Imp, bigger textures: all inside the engine</span></li>
+        <li><b>13</b><span>Flame: I build my own copy of it</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>December: replace its drawing</h3>
+      <ul class="dated-list">
+        <li><b>18</b><span>The program studied with Ghidra; I decide to replace the drawing</span></li>
+        <li><b>19-20</b><span>A Direct3D 11 back end: same picture, no gain yet. Local AI set up</span></li>
+        <li><b>21</b><span>The first creature made completely from AI concept art: an Imp, standing</span></li>
+        <li><b>22</b><span>World, objects and shadows on the graphics card; first glow, water, lava</span></li>
+        <li><b>23</b><span>First real play test of the effects</span></li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><p class="cue">Backup slide: two bursts of work, weeks apart</p><ul><li>Nov: reading the game's files, tools, and the first try at improving the engine from inside; a first Goblin shaped by code</li><li>Flame: on 22 Dec my copy became a fork, an own line of development</li><li>The Imp moved with the original animations the night to 22 Dec</li><li>Local AI: image and image-to-3D models running on my own machine</li><li>23 Dec: about a dozen bugs and wishes from the play test, most fixed the same night</li></ul></aside>
+</section>
+
+<!-- backup · if you want to try it -->
+<section class="slide">
+  <h2>If you want to try it</h2>
+  <ol class="steps small-steps">
+    <li><span class="badge">1</span><span>Put the original files under version control</span></li>
+    <li><span class="badge">2</span><span>Look for a community patch or decompilation before starting from zero</span></li>
+    <li><span class="badge">3</span><span>Change one visible thing and see it in the game on the first day</span></li>
+    <li><span class="badge">4</span><span>Write down what you learn, with a label for how sure you are</span></li>
+    <li><span class="badge">5</span><span>Measure before you make anything faster</span></li>
+    <li><span class="badge">6</span><span>Replace one thing at a time, with a key to switch back</span></li>
+    <li><span class="badge">7</span><span>Have every change reviewed by someone, or something, that didn't write it</span></li>
+  </ol>
+  <p class="contrast">Share methods and your own code, not the game's files.</p>
+  <aside class="notes"><p class="cue">Backup slide: a short recipe, and a line on rights</p><ul><li>For me, the community patch of step 2 was Flame</li><li>The game's files, textures, models and sounds belong to the publisher</li><li>My code and methods are mine to share; the game's files are not</li></ul></aside>
+</section>
+
+<!-- backup · numbers -->
+<section class="slide">
+  <h2>Numbers</h2>
+  <div class="columns three numbers">
+    <div class="fact"><div class="big">1,230</div><div class="text">replacement textures installed</div></div>
+    <div class="fact"><div class="big">8</div><div class="text">creatures with new models installed</div></div>
+    <div class="fact"><div class="big">1,145</div><div class="text">animation files checked on the new path</div></div>
+    <div class="fact"><div class="big">561</div><div class="text">commits in the main repository</div></div>
+    <div class="fact"><div class="big">330</div><div class="text">commits in the Blender add-on</div></div>
+    <div class="fact"><div class="big">402</div><div class="text">commits in the fork in December</div></div>
+  </div>
+  <aside class="notes"><p class="cue">Backup slide</p><ul><li>Commits counted on 23 Dec</li><li>The 1,145 animation files are not in use yet</li><li>A fork is my own copy of Flame's code, developed on its own</li><li>A commit is one saved change in the version history</li></ul></aside>
+</section>
+
+<!-- backup · in the game -->
+<section class="slide">
+  <h2>In the game</h2>
+  <div class="columns three gallery-three">
+    <figure class="shot">
+      <img src="assets/campaign-map.webp" alt="In-game screenshot of the campaign map: a 3D model landscape with a castle on a mountain, on a stone table">
+      <figcaption>The campaign map (in-game screenshot).</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="assets/imp-in-hand-old-model.webp" alt="In-game screenshot of the player's green hand holding a small creature above a tiled floor">
+      <figcaption>The hand holds an Imp, still the old model (in-game screenshot).</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="assets/lava-floating-rock.webp" alt="In-game screenshot of lava in a rock channel with a pale rock lying on top of it">
+      <figcaption>Lava with a rock on it (in-game screenshot, 23 Dec).</figcaption>
+    </figure>
+  </div>
+  <aside class="notes"><p class="cue">Backup slide: what the game looks like now</p><ul><li>Every picture here is an in-game screenshot</li><li>The campaign map is still drawn by the old code</li><li>Missing: a true before and after of one scene from the same camera</li></ul></aside>
+</section>
+
+</main>
+<div class="notes-overlay"></div>
+<div class="counter"></div>
+<button class="fullscreen-hint" type="button" hidden aria-label="Full screen" title="Full screen">
+  <svg class="icon-maximize" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12"/><line x1="2" y1="4" x2="14" y2="4"/></svg>
+  <svg class="icon-restore" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5 V2 H14 V11 H11"/><line x1="5" y1="3.5" x2="14" y2="3.5"/><rect x="2" y="5" width="9" height="9"/><line x1="2" y1="6.5" x2="11" y2="6.5"/></svg>
+</button>
+<button class="help-hint" type="button">? keys</button>
+<div class="help-overlay" role="dialog" aria-label="Keyboard shortcuts">
+  <dl>
+    <dt>← → Space</dt><dd>previous, next slide</dd>
+    <dt>PageUp PageDown</dt><dd>previous, next slide</dd>
+    <dt>Home End</dt><dd>first, last slide</dd>
+    <dt>t</dt><dd>light or dark theme</dd>
+    <dt>n</dt><dd>speaker notes</dd>
+    <dt>f</dt><dd>full screen</dd>
+    <dt>? h</dt><dd>this help</dd>
+    <dt>click a picture</dt><dd>show it large</dd>
+    <dt>Esc</dt><dd>close</dd>
+  </dl>
+</div>
+
+<script src="../js/lightbox.js"></script>
+<script src="../js/mobile.js"></script>
+<script src="../js/deck.js"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@ BIND ?= 127.0.0.1
 # Only the files the deck ships are linked here, so the server never exposes research/ or .ssh/.
 # serve only adds or replaces these links; it never deletes anything in this folder.
 override SERVE_DIR := $(HOME)/.cache/ai-journey-work/serve
-SHIPPED := index.html css js data assets
+SHIPPED := index.html css js data assets dk2
 
 .PHONY: data check shots markdown serve publish
 
@@ -25,14 +25,14 @@ check:
 shots:
 	SCRATCH=$(SCRATCH) scripts/shots.sh
 
-# PRESENTATION.md and assets/slides, for the chart slides; needs Chrome and ImageMagick.
+# PRESENTATION.md and assets/slides for each deck, for the chart slides; needs Chrome and ImageMagick.
 markdown:
 	python3 scripts/markdown.py --scratch $(SCRATCH)
 
 serve: $(VENV)/.installed
 	mkdir -p "$(SERVE_DIR)"
-	for f in $(SHIPPED); do ln -sfn "$(CURDIR)/$$f" "$(SERVE_DIR)/$$f"; done
-	@echo "Serving the deck at http://$(BIND):$(PORT)/ (Ctrl+C stops it)"
+	for f in $(SHIPPED); do ln -sfn "$(CURDIR)/$$f" "$(SERVE_DIR)/$$f" || exit 1; done
+	@echo "Serving the decks at / and /dk2/ on http://$(BIND):$(PORT)/ (Ctrl+C stops it)"
 	$(VENV)/bin/python scripts/serve.py $(PORT) --bind $(BIND) --directory "$(SERVE_DIR)"
 
 # The public mirror in public/, deck files only (see scripts/publish.sh).

@@ -1,0 +1,94 @@
+/* Rules for the second deck only. Colours, the stage, charts and the mobile view come from ../css. */
+
+.arrow-defs { position: absolute; }
+.arrow-defs path { fill: var(--muted); }
+
+/* Pictures. .fit shrinks a picture to --pic-height, keeping its proportions. */
+.fit { text-align: center; }
+.fit img { width: auto; max-width: 100%; max-height: var(--pic-height, 560px); margin: 0 auto; }
+.shot video { display: block; width: 100%; height: auto; border-radius: 8px; border: 2px solid var(--grid); background: var(--surface); }
+
+/* Numbered steps. */
+ol.steps { list-style: none; padding: 0; margin: 16px 0 0; }
+ol.steps li { display: grid; grid-template-columns: 76px 1fr; align-items: center; font-size: 32px; margin-bottom: 26px; }
+ol.steps .badge { display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 28px; font-weight: 700; }
+ol.steps.big { margin-top: 40px; }
+ol.steps.big li { font-size: 44px; margin-bottom: 36px; grid-template-columns: 96px 1fr; }
+ol.steps.small-steps { margin-top: 8px; }
+ol.steps.small-steps li { font-size: 29px; margin-bottom: 14px; }
+
+/* Slide layouts. */
+.columns.bursts { align-items: start; margin-top: 16px; }
+.bursts .dated-list { margin-top: 8px; }
+.bursts .dated-list li { font-size: 28px; grid-template-columns: 110px 1fr; margin-bottom: 16px; }
+.pic-stack .shot + .shot { margin-top: 14px; }
+.columns.text-pic { grid-template-columns: 1fr 800px; align-items: start; }
+.columns.lava { grid-template-columns: 1fr 860px; }
+.text-pic .small { margin-top: 24px; }
+.columns.water { grid-template-columns: 470px 1fr; align-items: start; }
+.columns.heart { grid-template-columns: 720px 1fr; align-items: start; }
+.heart .shot.fit figcaption, .heart .strip figcaption { text-align: left; }
+/* One Goblin, four ways: equal heights, each caption as wide as its picture. */
+.attempt-row { display: flex; gap: 32px; justify-content: center; align-items: flex-start; margin-top: 28px; }
+.attempt-row .shot { flex: none; width: min-content; }
+.attempt-row img { width: auto; height: 440px; }
+.attempt-row figcaption { font-size: 22px; margin-top: 10px; }
+.attempt-row .good img { border: 4px solid var(--series-3); }
+.columns.path { grid-template-columns: 1fr 640px; align-items: start; }
+.path ol.steps li { font-size: 28px; margin-bottom: 18px; }
+.path img { width: auto; max-height: 258px; margin: 0 auto; }
+.path i { color: var(--muted); }
+.milestone { margin-top: 12px; padding: 12px 20px; font-size: 26px; line-height: 1.3; background: var(--surface); border-left: 8px solid var(--accent); border-radius: 8px; }
+.columns.clips { align-items: start; margin-top: 12px; }
+.columns.fps { grid-template-columns: 720px 1fr; gap: 48px; align-items: center; margin-top: 8px; }
+.columns.gallery-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; align-items: start; }
+.gallery-three img { width: 100%; height: 250px; object-fit: cover; }
+.contrast.small { font-size: 26px; margin-top: 20px; }
+.limits .fact .big { font-size: 72px; }
+.limits .fact { padding: 40px 28px; }
+.limits .fact .text { font-size: 32px; }
+
+.columns.sure, .columns.open, .columns.numbers { margin-top: 24px; }
+.columns.sure { grid-template-columns: repeat(4, 1fr); }
+.sure .card, .open .card { min-height: 150px; }
+.sure h3 { font-size: 40px; color: var(--accent); }
+.columns.who { margin-top: 24px; align-items: start; }
+.who li { font-size: 29px; }
+.columns.open { align-items: start; }
+.open li { font-size: 28px; }
+.columns.numbers { gap: 28px; }
+.columns.numbers .fact .big { font-size: 80px; }
+
+/* Several pictures under one caption, side by side. */
+.strip > div { display: flex; gap: 10px; align-items: flex-end; margin-top: 16px; }
+.strip img { height: 112px; width: auto; }
+
+/* The speed chart. */
+.fps-chart .value { font-size: 36px; font-weight: 700; fill: var(--ink); }
+.fps-chart .tick { font-size: 26px; }
+.lead.small { font-size: 28px; }
+.caveat { font-size: 24px; color: var(--muted); margin-top: 28px; }
+
+.shot figcaption { font-size: 22px; }
+
+@media screen {
+  html.mobile .slide :is(.columns.sure, .columns.three) { grid-template-columns: 1fr; }
+  html.mobile .attempt-row { flex-direction: column; align-items: center; }
+  html.mobile .attempt-row img { height: auto; max-width: 100%; }
+  html.mobile .strip > div { flex-direction: column; align-items: stretch; }
+  html.mobile .strip img, html.mobile .gallery-three img { width: 100%; height: auto; }
+  html.mobile .slide video { max-width: 100%; height: auto; }
+  html.mobile ol.steps li { grid-template-columns: 56px 1fr; }
+  html.mobile .slide .card { min-height: 0; }
+  html.mobile .arrow-defs { display: none; }
+}
+
+/* The coins: what fixed them, beside the generated faces. */
+.columns.coins-fix { grid-template-columns: 1fr 820px; align-items: center; margin-top: 16px; }
+.coins-fix p { font-size: 28px; }
+.faces img { border: 0; }
+
+/* On a phone the Goblins stand two by two. */
+html.mobile .attempt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+html.mobile .attempt-row .shot { width: auto; }
+html.mobile .attempt-row img { width: 100%; }
