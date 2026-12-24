@@ -61,7 +61,7 @@ In Dungeon Keeper 2 (1999) you are the villain: you dig out an underground lair,
 
 ## 3. Old above, new below
 
-The state so far: eight creatures have new models installed, and I have seen most of them in the game. They use the original 1999 animations.
+The state so far: ten creatures have new models installed, and I have seen most of them in the game. They use the original 1999 animations.
 
 ![Seven creature portraits in two rows: the original 1999 art above, the new models below](assets/portraits-old-above-new-below.webp)
 
@@ -73,7 +73,7 @@ The state so far: eight creatures have new models installed, and I have seen mos
 **Where the project stands, not a finished remaster**
 
 - The upper row is the original art, the lower row the new models
-- Eight are installed, most of them seen in the game; the picture shows the first seven
+- Ten are installed, most of them seen in the game; the picture shows the first seven
 - The new models are not new games: they use the old animations
 - How did I get here? I started by trying to improve the original engine
 
@@ -140,7 +140,7 @@ The idea I settled on, 18 Dec: the game still decides what to draw. A new render
 
 Where the new renderer can't match the original, the player sees the original, by design.
 
-![The game's logic, untouched, produces a list of what to draw. The old drawing code is skipped; the new renderer draws it to the screen. If the new renderer fails, the old drawing is used.](assets/slides/06.webp)
+![The game's original logic produces a list of what to draw. The old drawing code is skipped; the new renderer draws it to the screen. If the new renderer fails, the old drawing is used.](assets/slides/06.webp)
 
 <details>
 <summary>Notes</summary>
@@ -151,7 +151,7 @@ Where the new renderer can't match the original, the player sees the original, b
 - I decided that evening: replacing it is the only way to really improve, instead of just reaching the limits
 - Goals then: 4k textures, realistic fire and water, crumbling walls
 - A renderer is the code that turns the game's list into a picture; a back end is the part that does the drawing
-- The logic stayed untouched until 23 Dec, when work on a first small rule change began (last slide)
+- The logic stayed untouched until 23 Dec; the first small rule change makes creatures walk round the dungeon heart instead of through it
 - Dashed: the old path, the fallback; this is the rule, not the state (last slide)
 - The first new back end drew the same picture
 
@@ -261,7 +261,7 @@ Measured, in a big dungeon. The two views were not identical.
 - Speed was not why I replaced the drawing: the processor finding was read on 18 Dec, measured only on 22 Dec (29 fps); it is the later reward
 - Measured: 29 fps before, at the 60 fps cap after; 60 is the cap I set
 - 23 Dec: about 52 fps at the end of a very full dungeon
-- A fix for that is built, not yet tried
+- 24 Dec: 45 fps; the log pointed to about 560 heaps of gold still drawn the old way on the processor. The fix is in review
 - A frame is one picture; 60 a second means about 16 ms each
 - That is what changed about how the game draws; to explain what I was giving it to draw, rewind to November and a pile of gold
 
@@ -353,7 +353,7 @@ The fix: code finds every coin in the pile and stamps one of 16 faces on it. A l
 - A turnaround is one figure seen from the front, the side and the back
 - A mesh is the creature's surface as a net of triangles
 - The pictures show the Troll at steps 1 and 2
-- Eight creatures have gone through it so far, all installed
+- Ten creatures have gone through it so far, all installed
 - The Imp stood still on 21 Dec; whether the old movements fit the new bodies is the next slide
 
 </details>
@@ -403,7 +403,7 @@ The glow was fine in the preview. In the real game it flooded the screen: red ma
 - Glow: a soft light around bright things, made on the graphics card
 - The game has red markings the preview never had; the new glow took them for light sources
 - 23 Dec, found in the first real play test: my verdict was that the glow was far too intense
-- The latest versions of the glow have only passed checks; I have not seen them in the game
+- The latest glow is installed and was on while I played on 24 Dec; no verdict yet
 - Lesson: get it into the game early
 - The glow mistook floor markings for light; the water made a similar mistake with lights the original game kept invisible
 
@@ -476,7 +476,7 @@ Cost, measured outside the game with a screen full of lava at 2560x1440: 1.35 ms
 - 1.35 ms is the new lava, 0.95 ms the one before; both measured outside the game
 - A millisecond is a thousandth of a second; a frame at 60 fps has about 16
 - Seen in the game: a first lava that was ok, but I wanted it thicker
-- The new lava is in review, not yet seen in the game
+- The lava's light and smoke were on while I played on 24 Dec; no verdict yet
 - With lava I judged the versions; with the dungeon heart I had to supply the design
 
 </details>
@@ -508,13 +508,155 @@ The dungeon heart is the player's life. For it, the AI's prompts gave a cut cake
 
 - Prompts written by the AI itself, four rounds, three kinds of failure: a cut cake (it came twice), a pile of organs, a hot tub
 - My own design, made with ChatGPT, came next to the original and worked
-- 23 Dec: the model beats in the game; its funnel and mana fountain are installed, not seen yet
+- The model beats in the game, with a funnel that blasts out mana; it left a little after the beat's peak, and the corrected timing waits for the next build
 - Judging a look is the human's job
-- The heart shows where I had to take over; the coding work had a different division of labor
+- The heart shows where I had to take over; the next problem was asking one tool for everything
 
 </details>
 
-## 20. Who did what
+## 20. Don't patch the result, change the question
+
+Asked for the whole Troll, the 3D generator turned tongue and fangs into mush. Rebuilt as separate pieces, they looked stuck on, like dentures.
+
+Asked for the head alone, the same tool with the same artwork got it right.
+
+The detail had been spent on the body.
+
+![Three renders of a Troll's head, cut from a whole-body model: dark green, with crude fangs and a flat red tongue](assets/troll-head-whole-body.webp)
+
+***1** From the whole body (preview render)*
+
+![Three renders of the same head with rebuilt fangs and tongue that look stuck on](assets/troll-head-patched.webp)
+
+***2** Patched (preview render)*
+
+![Three renders of a new Troll's head made on its own: bright green, with clean fangs, a curled tongue and clear eyes](assets/troll-head-alone.webp)
+
+***3** The head alone (preview render)*
+
+<details>
+<summary>Notes</summary>
+
+**Give the tool the right question**
+
+- 23 Dec: I had seen in the game that the Troll's tongue and fangs were wrong
+- On a whole body, the face gets little of the generator's detail
+- For the third try I made a large picture of the head
+- From here on, complicated figures are built from parts
+- If a figure is made of parts, each part can come from a different tool
+
+</details>
+
+## 21. Each part from the tool that is good at it
+
+| What | Made by |
+| --- | --- |
+| Concept pictures | Me, with Gemini and ChatGPT |
+| Soft, whole bodies | A local image-to-3D model: free and private |
+| Hard, thin or curled parts: helmet, horns, fangs | ChatGPT Astra: a finished 3D file (GLB) in named parts |
+| Repeating forms: wings | Code, written by the agents |
+| Skeleton, movement, worn stone | Our own code |
+
+![AI picture of a bearded knight wearing a steel helmet with two long curved horns](assets/helmet-concept.webp)
+
+*The picture (AI picture)*
+
+![Render of the helmet as a 3D model without the head: hollow, with clean horns and engraved scrolls](assets/helmet-model.webp)
+
+*The helmet from ChatGPT Astra (render)*
+
+One request with two pictures gave seven clean parts. Not in the game yet: with 1.33 million triangles it is far too detailed.
+
+<details>
+<summary>Notes</summary>
+
+**No single tool makes the whole figure**
+
+- GLB is a common file format for finished 3D models
+- The local generator makes thin or overlapping things twice: horns, teeth, wing fingers; it had smeared this helmet into the cheeks
+- Still to do for the helmet: fewer triangles, texture coordinates, a worn surface
+- ChatGPT Astra uses a lot of my token budget, so the rule is: own tools first, one part per request
+- A tool is good at what the request is about: for a gargoyle, asked about horns, fangs and jaw, the head came out very well and the body was a step back
+- That gargoyle now has a head from ChatGPT, a body from the local generator and wings from code
+- How far a single part can go shows the next helmet
+
+</details>
+
+## 22. Every ring is there
+
+A second helmet, this time with chain mail. From one sheet of pictures, ChatGPT built the mail as real, linked rings, not as a pattern painted on a surface.
+
+![AI picture sheet of a riveted steel helmet with eye openings and a long chain mail curtain, seen from ten angles](assets/mail-helmet-input.webp)
+
+*The input: one sheet, ten views (AI picture)*
+
+![Three renders of the finished 3D model of the same helmet, with every ring of the chain mail modelled](assets/mail-helmet-render.webp)
+
+*The result: the 3D model, rendered from three sides*
+
+**1,950** rings, in 30 rows of 65
+
+**1,820** inner rings, each linked through four others
+
+**130** edge rings, each linked through two
+
+ChatGPT reported the counts; Claude counted the rings again in the file and got the same 1,950. Not in the game yet.
+
+<details>
+<summary>Notes</summary>
+
+**Not a picture of chain mail: chain mail**
+
+- Left is what went in, right is a render of the 3D model that came out
+- By its own account it also turned round faces that pointed the wrong way at the crown, and looked at the model from above and from below
+- One vendor's model built it, another vendor's model checked it: 30 rows of 65 rings, about 1.5 million triangles for the rings alone, and in close-ups they really hang in one another
+- How many neighbours each ring has is ChatGPT's own count
+- The best model of the project so far, down to scratches and a touch of rust
+- So much detail is far more than a game from 1999 can draw; the usual way is to bake it into a texture on a simple shape
+- It checked its own work from below, and that is exactly where my own checks had a hole
+
+</details>
+
+## 23. Duck lips and four feet
+
+![AI picture of a Warlock in profile: a long pointed nose, thin lips and a black beard](assets/warlock-side-picture.webp)
+
+*The picture (AI picture)*
+
+![Render of the Warlock's 3D model in profile: the lips stick out as far as the nose, like a duck's bill](assets/warlock-duck-lips.webp)
+
+*The model (render)*
+
+The side view was drawn about 17 % larger than the front view. The generator probably tried to obey both: lips as long as the nose.
+
+![AI picture of a crouching stone gargoyle with curled horns and bat wings](assets/gargoyle-drawing.webp)
+
+*The picture (AI picture)*
+
+![Render of the gargoyle's model seen from below, with a second pair of feet and doubled hands](assets/gargoyle-four-feet.webp)
+
+*The model from below (render)*
+
+Every check passed: outline, front, side, back. Then I looked from below and counted four feet.
+
+New fixed check: look from below, cut through the figure near the ground, count the limbs.
+
+<details>
+<summary>Notes</summary>
+
+**The checks only see what they look at**
+
+- The Warlock: this is a raw model of a new head, not the Warlock in the game
+- Corrected pictures with matching heights are ready, the new run is still to come; the cause is likely, not proven
+- The gargoyle's hands were doubled too, and I found that by eye as well
+- The first repair gave it hands like rubber gloves; I rejected it, and the old hands came back without the leftovers
+- The new check has a gap: two hands grown together count as one
+- The gargoyle's shape is accepted, its stone texture is in work
+- So who does what in this project?
+
+</details>
+
+## 24. Who did what
 
 ### Me
 
@@ -537,38 +679,78 @@ The dungeon heart is the player's life. For it, the AI's prompts gave a cut cake
 - My verdicts on looks were the input no check could give
 - Examples found by eye: an unscaled screen layer still caught clicks; the creature held by the hand is a 3D model, where the coordinator was wrong
 - Reviews found real crashes before I could meet them
-- Even with separate builders and reviewers, some checks still passed the wrong thing
+- The agents' work outgrew one computer, so there is now a second one
 
 </details>
 
-## 21. What went wrong, what I do now
+## 25. A second machine works through a list
+
+The main computer had become the bottleneck: the game, image generation, 3D work and several agents share its memory. One job alone took 15 GB, plus 23 GB of swap (disk used as memory).
+
+### What it does
+
+- Runs its own coding agent
+- Work for the processor, as it has no big graphics card: fitting skeletons, checks, simple parts built by code
+
+### How work travels
+
+- Each job is a card: goal, input, checks, hand-back
+- Code comes back on its own branch, models through a shared folder
+
+### Who decides
+
+- A message from another agent is information, never an order
+- The main agent tests again and merges
+- Only I give permissions
+
+By the morning of 24 December: skeletons for ten more creatures, each fitted to all of its original movements.
+
+<details>
+<summary>Notes</summary>
+
+**Clear jobs run through the night, questions of taste don't**
+
+- The ten: Black Knight, Dark Elf, Archer, Thief, Fairy, Vampire, Salamander, Firefly, Dark Angel, Giant; skeletons only, checked outside the game
+- The agents' message service only says "look at the card"; the card holds the job
+- What went well: cards without open questions ran while nobody was awake
+- What went wrong: a spider's body needed five looks, because the agent took the stalk of the abdomen for the front
+- Since then, work with questions of taste stops and waits for me; measurable work runs through
+- Every job now has a memory limit
+- Even with two machines and separate reviewers, some things still went wrong
+
+</details>
+
+## 26. What went wrong, what I do now
 
 | What happened | What I do now |
 | --- | --- |
 | Shadows were missing: code and test had up and down swapped alike | Tests with real numbers from the game |
 | A failed build reported success | Read the build's own result |
 | A crash looked like a graphics bug. The cause: a save written by an autosave timer that ran backwards | Read the crash report first |
-| A spider came out with six legs | Count and compare |
+| The Troll went into the game deformed, although a check had failed | A failed check stops the installation, unless I have seen it and agreed |
+| Our enlarged textures had lost up to half their brightness, and nobody noticed | Measure against the original |
 
 <details>
 <summary>Notes</summary>
 
-**Four mistakes, each with a rule**
+**Five mistakes, each with a rule**
 
 - Shadows: the code and the test were wrong in the same way, so the test passed
 - The build: a script said OK while the build had failed
-- The spider: an image model drew it with six legs
+- The Troll: our own stretching test had been red all along; the repair is in work
+- The textures: a library carpet measured 45.6 in the original, 21.0 in ours, 39.5 after the correction, which is installed
 - Those are the rules I use now; the next slide sums them up
 
 </details>
 
-## 22. Five lessons so far
+## 27. Six lessons so far
 
 1. Measure before you optimise
 2. Say how sure you are
 3. Get it into the game early
 4. Let a second pair of eyes look
 5. The human judges the look
+6. Give each tool the part it is good at
 
 <details>
 <summary>Notes</summary>
@@ -578,34 +760,34 @@ The dungeon heart is the player's life. For it, the AI's prompts gave a cut cake
 - 1: the profiler (slide 10)
 - 2: the four labels (slide 9)
 - 3: the glow looked right in the preview and flooded the game (15)
-- 4: reviews found crashes before I did (20)
-- 5: the heart (19)
+- 4: reviews found crashes before I did (24)
+- 5: the heart (19), the four feet (23)
+- 6: the Troll's head (20), the helmets (21, 22)
 - Those are the rules I'm using now, and here is what still has to pass them
 
 </details>
 
-## 23. Where it stands on 23 December
+## 28. Where it stands on 24 December
 
 ### Seen in the game
 
-- World and most objects
-- Creature shadows
-- Water; first versions of lava, glow, lava smoke
-- Most of the eight new creatures
-- The new dungeon heart
+- World, most objects, shadows, water
+- Most of the ten new creatures
+- The dungeon heart, beating and blasting out mana
+- The Troll: deformed, being repaired
 
-### Only checked or previewed
+### Installed, no verdict yet
 
-- Latest lava, glow, smoke
-- The heart's funnel and mana fountain
-- The 1,145 animations on the new path
+- Brighter textures, calm waves, rounder shores
+- A small light on every creature, torches that reach further
+- Creatures walk round the heart, not through it
 
 ### Next
 
-- I play the installed version
-- Faster drawing of old creatures in a big dungeon
-- Dwarf, Knight, a rebuilt Troll
-- A first change to the game's rules: creatures walk round the heart, not through it
+- Gold drawn on the graphics card
+- The gargoyle's stone, the horned helmet
+- Bodies for the ten new skeletons
+- One key between the old and the new look
 
 Still drawn by the old code: menus, text, the panels on screen while playing, the campaign map, movies, and creatures without a new model.
 
@@ -616,15 +798,17 @@ The engine's limits started it; getting each replacement to hold up in the real 
 
 **Not finished, and not claimed to be**
 
-- State at midday on 23 Dec; it changes by the hour
-- Water is liked, its square shore corners are not; rounder shores are being built
-- The faster drawing of old creatures is built but switched off
+- State at midday on 24 Dec; it changes by the hour
+- Installed, no verdict: it is in the installed version, but I have not judged it yet
+- Built and waiting for the next build: the heart's mana timing, a mouse fix, braver creatures
+- Braver creatures: in a test, eight of 14 dropped near an enemy went to eat, to collect their pay or to bed. That is the original's rule from 1999: they notice enemies only within four tiles. An option can now change it
+- The long-term goal: replace the old program function by function, until the game runs natively on Linux
 - A LoRA, a small add-on that teaches the image model this art style, is prepared; nothing is trained yet
 - Nothing here is released or downloadable
 
 </details>
 
-## 24. Timeline
+## 29. Timeline
 
 ### November: improve the original engine
 
@@ -638,7 +822,8 @@ The engine's limits started it; getting each replacement to hold up in the real 
 - **19-20** A Direct3D 11 back end: same picture, no gain yet. Local AI set up
 - **21** The first creature made completely from AI concept art: an Imp, standing
 - **22** World, objects and shadows on the graphics card; first glow, water, lava
-- **23** First real play test of the effects
+- **23** First real play test of the effects; the dungeon heart in the game; first figure parts made on their own
+- **24** Ten more skeletons, fitted by a second machine
 
 <details>
 <summary>Notes</summary>
@@ -653,7 +838,7 @@ The engine's limits started it; getting each replacement to hold up in the real 
 
 </details>
 
-## 25. If you want to try it
+## 30. If you want to try it
 
 1. Put the original files under version control
 2. Look for a community patch or decompilation before starting from zero
@@ -676,33 +861,32 @@ Share methods and your own code, not the game's files.
 
 </details>
 
-## 26. Numbers
+## 31. Numbers
 
 **1,230** replacement textures installed
 
-**8** creatures with new models installed
+**10** creatures with new models installed
 
 **1,145** animation files checked on the new path
 
-**561** commits in the main repository
+**756** commits in the main repository
 
-**330** commits in the Blender add-on
+**370** commits in the Blender add-on
 
-**402** commits in the fork in December
+**905** automatic tests in the Blender add-on
 
 <details>
 <summary>Notes</summary>
 
 **Backup slide**
 
-- Commits counted on 23 Dec
+- Commits and tests counted on 24 Dec
 - The 1,145 animation files are not in use yet
-- A fork is my own copy of Flame's code, developed on its own
 - A commit is one saved change in the version history
 
 </details>
 
-## 27. In the game
+## 32. In the game
 
 ![In-game screenshot of the campaign map: a 3D model landscape with a castle on a mountain, on a stone table](assets/campaign-map.webp)
 

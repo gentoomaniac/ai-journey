@@ -63,6 +63,24 @@ ol.steps.small-steps li { font-size: 29px; margin-bottom: 14px; }
 .strip > div { display: flex; gap: 10px; align-items: flex-end; margin-top: 16px; }
 .strip img { height: 112px; width: auto; }
 
+/* Figures built from parts: rounds stacked, pictures in pairs. */
+.rounds .shot + .shot { margin-top: 10px; }
+.rounds img { width: auto; height: 180px; margin: 0 auto; }
+.rounds figcaption { margin-top: 4px; }
+.rounds .good img { border: 4px solid var(--series-3); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.pair img { width: 100%; height: 330px; object-fit: cover; }
+.columns.parts { grid-template-columns: 1fr 700px; gap: 40px; align-items: center; margin-top: 16px; }
+.columns.faults { align-items: start; margin-top: 16px; }
+.faults p { font-size: 27px; margin-top: 18px; }
+.columns.mail { grid-template-columns: 1.78fr 2.68fr; gap: 24px; align-items: start; margin-top: 12px; }
+.columns.mail-facts { margin-top: 16px; }
+.columns.mail-facts .fact { padding: 14px 24px; }
+.columns.mail-facts .fact .big { font-size: 56px; }
+.columns.mail-facts .fact .text { font-size: 26px; }
+ol.steps.big.six { margin-top: 28px; }
+ol.steps.big.six li { margin-bottom: 26px; }
+
 /* The speed chart. */
 .fps-chart .value { font-size: 36px; font-weight: 700; fill: var(--ink); }
 .fps-chart .tick { font-size: 26px; }
@@ -77,6 +95,8 @@ ol.steps.small-steps li { font-size: 29px; margin-bottom: 14px; }
   html.mobile .attempt-row img { height: auto; max-width: 100%; }
   html.mobile .strip > div { flex-direction: column; align-items: stretch; }
   html.mobile .strip img, html.mobile .gallery-three img { width: 100%; height: auto; }
+  html.mobile .rounds img { width: 100%; height: auto; }
+  html.mobile .pair img { height: auto; }
   html.mobile .slide video { max-width: 100%; height: auto; }
   html.mobile ol.steps li { grid-template-columns: 56px 1fr; }
   html.mobile .slide .card { min-height: 0; }
